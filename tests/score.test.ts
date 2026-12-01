@@ -19,7 +19,6 @@ testcases.forEach(testcase => {
                 const yakuMap = new YakuChecker(context).check();
                 const scoreResult = new ScoreResolver(context, yakuMap).resolve();
                 scoreResults.push({han: scoreResult.han, fuBasic: scoreResult.fuBasic, fuCeiled: scoreResult.fuCeiled});
-                console.log(scoreResult.fuDetail);
             });
             expect(scoreResults).toEqual(testcase.expected);
         });

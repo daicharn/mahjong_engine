@@ -21,8 +21,6 @@ export class DiscardEvaluator{
     }
 
     evaluate(): DiscardDetail[]{
-        let bestShanten = Infinity;
-
         const candidates: {
             haiId: number;
             hand: Hai[];
@@ -34,14 +32,10 @@ export class DiscardEvaluator{
             const discardIndex = this.hais.findIndex(h => h.getId() === haiId);
             const hand = this.hais.filter((_, index) => index !== discardIndex);
             const shanten = this.calcShanten(hand);
-
-            bestShanten = Math.min(bestShanten, shanten);
-
             candidates.push({haiId, hand, shanten});
         }
 
         return candidates
-            .filter(c => c.shanten === bestShanten)
             .map(c => {
                 const ukeire = new UkeireCalculator(
                     c.hand,
