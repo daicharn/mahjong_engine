@@ -23,16 +23,20 @@ export class UkeireCalculator {
             : calculator.calculateNormal();
     }
 
-    calculate(): UkeireDetail[]{
+    calculate(discardHaiId?: number): UkeireDetail[]{
         const counts: number[] = new Array(PAI_TYPE_NUM).fill(0);
         this.hais.forEach(h => counts[h.getId() - 1]++);
         const currentShanten = this.currentShanten ?? this.calcShanten(this.hais);
         const tiles = new HaiCandidateGenerator(this.hais, 2, this.includeSpecial).calculate()
         const details: UkeireDetail[] = [];
         for(const tile of tiles){
-            const remaining = 4 - counts[tile - 1];
+            let sameDiscardHai = 0;
+            if(discardHaiId !== undefined && discardHaiId == tile){
+                sameDiscardHai++;
+            }
+            const remaining = 4 - counts[tile - 1] - sameDiscardHai;
             if(remaining <= 0) continue;
-
+            
             const nextHais: Hai[] = [...this.hais, new Hai(tile)];
             const nextShanten: number = this.calcShanten(nextHais);
 

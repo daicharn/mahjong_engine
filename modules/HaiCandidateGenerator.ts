@@ -35,12 +35,12 @@ export class HaiCandidateGenerator {
         }
         return [...candidate].sort((a, b) => a - b);
     }
-    
-    private genYaochuCandidate(): number[] {
+
+    private genAllCandidates(): number[] {
         const candidate: number[] = [];
 
         for(let i = 1; i <= PAI_TYPE_NUM; i++){
-            if(new Hai(i).isYaochuHai()) candidate.push(i);
+            candidate.push(i);
         }
 
         return candidate;
@@ -50,9 +50,11 @@ export class HaiCandidateGenerator {
         if(!this.includeSpecial) return this.calcCandidate(this.hais);
         
         const shantenNormal = new ShantenCalculator(this.hais).calculateNormal();
+        const shantenChitoitsu = new ShantenCalculator(this.hais).calculateChitoitsu();
         const shantenKokushi = new ShantenCalculator(this.hais).calculateKokushi();
+        const isChitoitsu = shantenNormal > shantenChitoitsu;
         const isKokushi = shantenNormal > shantenKokushi;
-        const candidate: number[] = isKokushi ? this.genYaochuCandidate() : this.calcCandidate(this.hais);
+        const candidate: number[] = isChitoitsu || isKokushi ? this.genAllCandidates() : this.calcCandidate(this.hais);
 
         return candidate;
     }

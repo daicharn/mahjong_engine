@@ -41,7 +41,7 @@ export class DiscardEvaluator{
                     c.hand,
                     this.includeSpecial,
                     c.shanten
-                ).calculate();
+                ).calculate(c.haiId);
                 
                 const ukeireCount = ukeire.reduce((sum, detail) => sum + detail.count, 0);
 
