@@ -1,3 +1,4 @@
+import { DiscardDetail, Hai } from "../modules";
 import { IMentsu } from "../modules/IMentsu";
 import { MachiType, MeldType, WinEvent } from "../modules/MahjongConsts";
 import { TensuuResult } from "../modules/tensuu/TensuuResult";
@@ -55,6 +56,12 @@ export type UkeireCase = {
     haiNum: number[],
     includeSpecial: boolean,
     expected: number[]
+}
+
+export type DiscardCase = {
+    name: string,
+    hais: number[],
+    expected: DiscardDetail[]
 }
 
 export type Score = {han: number, fuBasic: number, fuCeiled: number};

@@ -52,8 +52,8 @@ export class HaiCandidateGenerator {
         const shantenNormal = new ShantenCalculator(this.hais).calculateNormal();
         const shantenChitoitsu = new ShantenCalculator(this.hais).calculateChitoitsu();
         const shantenKokushi = new ShantenCalculator(this.hais).calculateKokushi();
-        const isChitoitsu = shantenNormal > shantenChitoitsu;
-        const isKokushi = shantenNormal > shantenKokushi;
+        const isChitoitsu = shantenNormal >= shantenChitoitsu;
+        const isKokushi = shantenNormal >= shantenKokushi;
         const candidate: number[] = isChitoitsu || isKokushi ? this.genAllCandidates() : this.calcCandidate(this.hais);
 
         return candidate;
