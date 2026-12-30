@@ -18,7 +18,7 @@ export class KazehaiChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds);
+        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
         return analyzer.hasSingleWindMentsu(m => m.isKotsuOrKantsu(), this.requiredWind, this.forbiddenWind);
     }
 }

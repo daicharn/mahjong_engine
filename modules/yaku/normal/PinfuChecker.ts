@@ -13,7 +13,7 @@ export class PinfuChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds);
+        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
         const pw = this.context.ctx.playerWind;
         const rw = this.context.ctx.roundWind;
         if(!this.isMenzen()) return false;

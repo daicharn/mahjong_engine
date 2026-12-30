@@ -13,7 +13,7 @@ export class JunchanChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const allMentsu: IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds).getAll();
+        const allMentsu: IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
         return allMentsu.every(mentsu => mentsu.hasRoutouHai());
     }
 }

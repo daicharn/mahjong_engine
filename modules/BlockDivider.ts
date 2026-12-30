@@ -1,21 +1,22 @@
 import { Hai } from './Hai.js';
+import { Hais } from './Hais.js';
 import { BlockHais } from './BlockHais.js';
 import { BlockHaisList } from './BlockHaisList.js';
 import { BlockType, PAI_TYPE_NUM } from './MahjongConsts.js';
 
-export class BlockDivider{
-    private readonly hais: Hai[];
+export class BlockDivider {
+    private readonly hais: Hais;
 
-    constructor(hais: Hai[]){
-        this.hais = hais.map(h => h.clone()).sort((a, b) => a.getId() - b.getId());
+    constructor(hais: Hais) {
+        this.hais = hais.sorted();
     }
 
-    private dedupeBlockHais(blockhaislist: BlockHaisList[]): BlockHaisList[]{
+    private dedupeBlockHais(blockhaislist: BlockHaisList[]): BlockHaisList[] {
         const unique = new Map<string, BlockHaisList>();
-        for(const blocks of blockhaislist){
+        for (const blocks of blockhaislist) {
             blocks.sort();
             const key = blocks.blockToString();
-            if(!unique.has(key)){
+            if (!unique.has(key)) {
                 unique.set(key, blocks);
             }
         }
@@ -24,13 +25,13 @@ export class BlockDivider{
     }
 
     //七対子の判定
-    private getBlockHaisChitoi(counts: number[]): BlockHaisList{
-        const haiNumsSet = [...new Set(this.hais.map(h => h.getId()))];
+    private getBlockHaisChitoi(counts: number[]): BlockHaisList {
+        const haiNumsSet = this.hais.getUniqueHais();
         const blockhaischitoi: BlockHaisList = new BlockHaisList();
-        
-        if(haiNumsSet.length === 7 && haiNumsSet.every(n => counts[n - 1] === 2)){
-            for(const num of haiNumsSet){
-                blockhaischitoi.push(new BlockHais([new Hai(num), new Hai(num)], BlockType.CHITOI));
+
+        if (haiNumsSet.length === 7 && haiNumsSet.every(h => counts[h.getId() - 1] === 2)) {
+            for (const hai of haiNumsSet) {
+                blockhaischitoi.push(new BlockHais([hai, hai], BlockType.CHITOI));
             }
         }
 
@@ -38,12 +39,12 @@ export class BlockDivider{
     }
 
     //国士無双の判定
-    private getBlockHaisKokushi(): BlockHaisList{
-        const haiNumsSet = [...new Set(this.hais.map(h => h.getId()))];
+    private getBlockHaisKokushi(): BlockHaisList {
+        const haiNumsSet = this.hais.getUniqueHais();
         const blockhaiskokushi: BlockHaisList = new BlockHaisList();
-        if(this.hais.every(h => h.isYaochuHai()) && this.hais.length === 14 && haiNumsSet.length === 13){
+        if (haiNumsSet.every(h => h.isYaochuHai()) && this.hais.length === 14 && haiNumsSet.length === 13) {
             const haiskokushi: Hai[] = [];
-            for(const hai of this.hais){
+            for (const hai of this.hais.toArray()) {
                 haiskokushi.push(hai);
             }
             blockhaiskokushi.push(new BlockHais(haiskokushi, BlockType.KOKUSHI));
@@ -52,14 +53,14 @@ export class BlockDivider{
         return blockhaiskokushi;
     }
 
-    divide(): BlockHaisList[]{
+    divide(): BlockHaisList[] {
         const results: BlockHaisList[] = [];
         const blockhaislist: BlockHaisList = new BlockHaisList();
         const counts: number[] = new Array(PAI_TYPE_NUM).fill(0);
-        this.hais.forEach(h => counts[h.getId() - 1]++);
+        this.hais.toArray().forEach(h => counts[h.getId() - 1]++);
         const visited = new Set<string>();
 
-        if(this.hais.length > 14) return results;
+        if (this.hais.length > 14) return results;
 
         const dfs = (arr: number[], blocks: BlockHaisList) => {
             const key = arr.join("") + `:` + blocks.blockToString();
@@ -68,19 +69,19 @@ export class BlockDivider{
 
             const expectedBlocks = Math.floor(this.hais.length / 3);
 
-            if(blocks.length() === expectedBlocks + 1 && blocks.isStandardHand(expectedBlocks)){
+            if (blocks.length() === expectedBlocks + 1 && blocks.isStandardHand(expectedBlocks)) {
                 results.push(blocks.clone());
                 return;
             }
 
             const firstIndex = arr.findIndex(count => count > 0);
-            if(firstIndex === -1) return;
+            if (firstIndex === -1) return;
 
             const count = arr[firstIndex];
             const hai = new Hai(firstIndex + 1);
 
             //刻子の処理
-            if(count >= 3){
+            if (count >= 3) {
                 arr[firstIndex] -= 3;
 
                 blocks.push(new BlockHais([hai, hai, hai], BlockType.KOTSU));
@@ -94,7 +95,7 @@ export class BlockDivider{
                 arr[firstIndex + 1] > 0 &&
                 arr[firstIndex + 2] > 0;
             const isShuntsuCandidate = hai.isNumberHai() && hai.num <= 7;
-            if(isShuntsuCandidate && hasTiles){
+            if (isShuntsuCandidate && hasTiles) {
                 const h2 = new Hai(firstIndex + 2);
                 const h3 = new Hai(firstIndex + 3);
 
@@ -113,8 +114,8 @@ export class BlockDivider{
         };
 
         //通常の面子の組み合わせの判定
-        for(let i = 0; i < counts.length; i++){
-            if(counts[i] < 2) continue;
+        for (let i = 0; i < counts.length; i++) {
+            if (counts[i] < 2) continue;
 
             const hai = new Hai(i + 1);
             const next = [...counts];
@@ -127,11 +128,11 @@ export class BlockDivider{
 
         //七対子の判定
         const blockhaischitoi = this.getBlockHaisChitoi(counts);
-        if(blockhaischitoi.length() > 0) results.push(blockhaischitoi);
-        
+        if (blockhaischitoi.length() > 0) results.push(blockhaischitoi);
+
         //国士無双の判定
         const blockhaiskokushi = this.getBlockHaisKokushi();
-        if(blockhaiskokushi.length() > 0) results.push(blockhaiskokushi);
+        if (blockhaiskokushi.length() > 0) results.push(blockhaiskokushi);
 
         return this.dedupeBlockHais(results);
     }

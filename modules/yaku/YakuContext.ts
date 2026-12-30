@@ -1,8 +1,8 @@
-import { Hai } from '../Hai.js';
-import { Meld } from '../Meld.js';
 import { PlayerHand } from '../PlayerHand.js';
 import { PlayerContext } from '../PlayerContext.js';
 import { BlockHaisList } from '../BlockHaisList.js';
+import { Hais } from '../Hais.js';
+import { Melds } from '../Melds.js';
 
 export class YakuContext {
     readonly hand: PlayerHand;
@@ -15,11 +15,11 @@ export class YakuContext {
         this.block = block;
     }
 
-    get hais(): Hai[]{
+    get hais(): Hais{
         return this.hand.getTehai();
     }
 
-    get melds(): Meld[]{
+    get melds(): Melds{
         return this.hand.getFuro();
     }
 }

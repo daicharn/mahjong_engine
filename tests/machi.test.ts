@@ -16,7 +16,7 @@ type MachiCase = {
 };
 
 function getMachi(hais_num: number[]): number[] {
-    return new MachiCalculator(new Hais(hais_num).getHais()).calculate();
+    return new MachiCalculator(Hais.fromIds(hais_num)).calculate().map(h => h.getId());
 };
 //4枚使いの待ちを削除する
 function removeFour(hais: number[], results: number[]): number[]{ 
@@ -90,7 +90,7 @@ describe("ランダム", () => {
             //待ちから完成系の手牌を作成して成立するかどうか調べる
             for(const hai of machi){
                 const hais_agari = [...hais, hai];
-                const blocks: BlockHaisList[] = new BlockDivider(new Hais(hais_agari).getHais()).divide();
+                const blocks: BlockHaisList[] = new BlockDivider(Hais.fromIds(hais_agari)).divide();
                 expect(blocks).not.toHaveLength(0);
             }
         }

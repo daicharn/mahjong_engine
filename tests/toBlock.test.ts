@@ -3,7 +3,7 @@ import { BlockHaisList } from "../modules/BlockHaisList";
 import { BlockDivider } from '../modules/BlockDivider';
 
 function getBlockStrings(hais_num: number[]): string[]{
-    const blocks: BlockHaisList[] = new BlockDivider(new Hais(hais_num).getHais()).divide();
+    const blocks: BlockHaisList[] = new BlockDivider(Hais.fromIds(hais_num)).divide();
 
     const blockedHaisStrings: string[] = [];
     for(let i = 0; i < blocks.length; i++){
@@ -124,7 +124,7 @@ test("tehai_separation_1", () => {
     expect(new Set(results)).toEqual(expected);
 });
 test("kokushi_1", () => {
-    const results = getBlockStrings([1,9,10,18,19,27,28,29,30,31,32,33,34,35]);
+    const results = getBlockStrings([1,2,9,10,18,19,27,28,29,30,31,32,33,34]);
 
     const expected = new Set([]);
     expect(new Set(results)).toEqual(expected);

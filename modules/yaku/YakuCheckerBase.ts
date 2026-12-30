@@ -5,6 +5,7 @@ import { MachiCalculator } from '../MachiCalculator.js';
 import { IMentsu } from '../IMentsu.js';
 import { BlockType, MeldType, HaiType } from '../MahjongConsts.js';
 import { MentsuAnalyzer } from '../MentsuAnalyzer.js';
+import { Hais } from '../Hais.js';
 
 export abstract class YakuCheckerBase {
     protected readonly context: YakuContext;
@@ -83,7 +84,7 @@ export abstract class YakuCheckerBase {
         filter: (m: IMentsu) => boolean,
         keySelector: (m: IMentsu) => string
     ): Map<string, IMentsu[]> {
-        const mentsuList: IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds).getAll();
+        const mentsuList: IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
         const filteredMentsu = mentsuList.filter(filter);
         const groups = new Map<string, IMentsu[]>();
         for(const mentsu of filteredMentsu){
@@ -110,10 +111,10 @@ export abstract class YakuCheckerBase {
                 if(blockhais.getType() === BlockType.JANTO) jantoCount++;
             }
         }
-        for(const meld of this.context.melds){
+
+        for(const meld of this.context.melds.toArray()){
             const id = meld.getHais()[0].getId();
             if(targetNums.has(id)){
-                //ポン、カンであれば面子としてカウント
                 if(meld.getType() !== MeldType.CHI){
                     foundTargets.add(id);
                     mentsuCount++;
@@ -134,7 +135,7 @@ export abstract class YakuCheckerBase {
                 ankoCount++;
             }
         }
-        for(const meld of this.context.melds){
+        for(const meld of this.context.melds.toArray()){
             if(meld.getType() === MeldType.ANKAN) ankoCount++;
         }
         
@@ -144,7 +145,7 @@ export abstract class YakuCheckerBase {
     //刻子の数を数える
     protected countKotsu(): number {
         let kotsuCount = 0;
-        const allMentsu: IMentsu[] = [...this.context.block, ...this.context.melds];
+        const allMentsu: IMentsu[] = [...this.context.block, ...this.context.melds.toArray()];
 
         allMentsu.forEach(mentsu => {
             if(mentsu.isKotsuOrKantsu()) kotsuCount++;
@@ -156,7 +157,7 @@ export abstract class YakuCheckerBase {
     //槓子の数を数える
     protected countKantsu(): number {
         let kantsuCount = 0;
-        for(const meld of this.context.melds){
+        for(const meld of this.context.melds.toArray()){
             if(meld.isKantsu()) kantsuCount++;
         }
 
@@ -169,12 +170,9 @@ export abstract class YakuCheckerBase {
     }
 
     //アガリ牌を除いた手牌のコピーを作成
-    protected getHaisWithoutAgariHai(): Hai[] {
-        const hais = this.context.hais.map(h => h.clone());
-        const agariId = this.context.ctx.agariHai.getId();
-        const index = this.context.hais.findIndex(h => h.getId() === agariId);
-        hais.splice(index, 1);
-
-        return hais;
+    protected getHaisWithoutAgariHai(): Hais {
+        const hais = this.context.hais
+        const agariHai = this.context.ctx.agariHai;
+        return hais.removeAt(agariHai);
     }
 }

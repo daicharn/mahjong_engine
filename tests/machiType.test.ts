@@ -5,7 +5,7 @@ import { BlockType, MachiType } from "../modules/MahjongConsts";
 import { BlockHais } from "../modules";
 
 function getBlockHaisList(haisNum: number[]): BlockHaisList[]{
-    return new BlockDivider(new Hais(haisNum).getHais()).divide();
+    return new BlockDivider(Hais.fromIds(haisNum)).divide();
 }
 function getMachiType(haisNum: number[], haiId: number){
     const results = getBlockHaisList(haisNum);
