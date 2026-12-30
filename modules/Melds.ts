@@ -1,16 +1,18 @@
-import {Meld} from "./Meld.js";
+import { Meld } from "./Meld.js";
 
 export class Melds {
-    private readonly melds: Meld[] = [];
+    private readonly melds: Meld[];
 
-    constructor(melds: Meld[] = []) {
-        this.melds = melds;
+    constructor(melds: readonly Meld[] = []) {
+        this.melds = [...melds];
     }
 
-    [Symbol.iterator]() { return this.melds[Symbol.iterator](); }
+    static fromMeld(meld: readonly Meld[]): Melds {
+        return new Melds(meld);
+    }
 
-    add(meld: Meld){
-        this.melds.push(meld);
+    toArray(): Meld[] {
+        return [...this.melds];
     }
 
     get length() {

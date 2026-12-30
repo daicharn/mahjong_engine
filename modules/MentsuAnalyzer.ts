@@ -3,7 +3,7 @@ import { Wind } from './tileDefs.js';
 
 export class MentsuAnalyzer {
     private readonly allMentsu: IMentsu[];
-    constructor(block: IMentsu[], melds: IMentsu[]){
+    constructor(block: readonly IMentsu[], melds: readonly IMentsu[]){
         this.allMentsu = [...block, ...melds];
     }
 

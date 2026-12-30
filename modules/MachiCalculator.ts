@@ -1,24 +1,24 @@
 import { Hai } from './Hai.js';
 import { BlockDivider } from './BlockDivider.js';
-import { PAI_TYPE_NUM } from './MahjongConsts.js';
 import { HaiCandidateGenerator } from './HaiCandidateGenerator.js';
+import { Hais } from './Hais.js';
 
 export class MachiCalculator{
-    private readonly hais: Hai[];
+    private readonly hais: Hais;
 
-    constructor(hais: Hai[]){
-        this.hais = hais.map(h => h.clone()).sort((a, b) => a.getId() - b.getId());
+    constructor(hais: Hais){
+        this.hais = hais.sorted();
     }
 
-    calculate(): number[] {
-        const machi: number[] = [];
-        const candidate: number[] = new HaiCandidateGenerator(this.hais, 1, true).calculate();
+    calculate(): Hai[] {
+        const machi: Hai[] = [];
+        const candidateHai: Hai[] = new HaiCandidateGenerator(this.hais, 1, true).calculate();
 
-        for(const haiId of candidate){
-            const testhais = [...this.hais, new Hai(haiId)];
-            const divided = new BlockDivider(testhais).divide();
+        for(const hai of candidateHai){
+            const newHais = this.hais.add(hai);
+            const divided = new BlockDivider(newHais).divide();
             if(divided.length > 0){
-                machi.push(haiId);
+                machi.push(hai);
             }
         }
 

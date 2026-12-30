@@ -1,32 +1,33 @@
 import { Hai } from './Hai.js';
-import { Meld } from './Meld.js';
 import { MeldType } from './MahjongConsts.js';
+import { Hais } from './Hais.js';
+import { Melds } from './Melds.js';
 
 export class PlayerHand {
-    private readonly tehai: Hai[];
-    private readonly furo: Meld[];
+    private readonly hais: Hais;
+    private readonly melds: Melds;
 
-    constructor(tehai: Hai[], furo: Meld[]){
-        this.tehai = tehai;
-        this.furo = furo;
+    constructor(hais: Hais, melds: Melds) {
+        this.hais = hais;
+        this.melds = melds;
     }
 
-    getTehai(): Hai[] {
-        return this.tehai;
+    getTehai(): Hais {
+        return this.hais;
     }
 
-    getFuro(): Meld[] {
-        return this.furo;
+    getFuro(): Melds {
+        return this.melds;
     }
 
-    isMenzen(){
-        return this.furo.every(meld => meld.getType() === MeldType.ANKAN);
+    isMenzen() {
+        return this.melds.toArray().every(meld => meld.getType() === MeldType.ANKAN);
     }
 
     getAllTiles(): Hai[] {
-        const hais = this.tehai.map(h => h.clone());
-        const meldHais = this.furo.flatMap(m => m.getHais().map(h => h.clone()));
-        return [...hais, ...meldHais];
+        const haisArray = this.hais.toArray();
+        const meldHais = this.melds.toArray().flatMap(m => m.getHais());
+        return [...haisArray, ...meldHais];
     }
 
 }

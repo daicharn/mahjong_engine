@@ -3,6 +3,7 @@ import { casesNormal } from './shanten/normal';
 import { casesChitoi } from './shanten/chitoitsu';
 import { casesKokushi } from './shanten/kokushi';
 import { ShantenCalculator } from '../modules/ShantenCalculator';
+import { Hais } from '../modules';
 
 type ShantenCase = {
     name: string,
@@ -18,7 +19,7 @@ testcases.set("kokushi", casesKokushi);
 testcases.forEach((value, key) => {
     describe(key, () => {
         test.each(value)('$name', ({hais, expected}) => {
-            const results = new ShantenCalculator(hais.map(n => new Hai(n))).calculate();
+            const results = new ShantenCalculator(Hais.fromIds(hais)).calculate();
             expect(results).toEqual(expected);
         });
     });

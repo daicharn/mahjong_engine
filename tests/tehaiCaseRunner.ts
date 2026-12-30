@@ -1,3 +1,4 @@
+import { Hais } from "../modules";
 import { BlockDivider } from "../modules/BlockDivider";
 import { BlockHaisList } from "../modules/BlockHaisList";
 import { Hai } from "../modules/Hai";
@@ -11,7 +12,7 @@ import { TehaiCase } from "./testConsts";
 
 export class TehaiCaseRunner<T> {
     private readonly testCase: TehaiCase<T>;
-    private readonly hais: Hai[];
+    private readonly hais: Hais;
     private readonly melds: Melds;
     public readonly hand: PlayerHand;
     public readonly ctx: PlayerContext;
@@ -19,7 +20,7 @@ export class TehaiCaseRunner<T> {
 
     constructor(testcase: TehaiCase<T>){
         this.testCase = testcase;
-        this.hais = this.testCase.hais.map(n => new Hai(n));
+        this.hais = Hais.fromIds(this.testCase.hais);
         this.melds = this.makeMelds();
         this.hand = this.makeHand();
         this.ctx = this.makeContext();
@@ -43,13 +44,13 @@ export class TehaiCaseRunner<T> {
     }
 
     private makeMelds(): Melds{
-        const melds = new Melds();
-        this.testCase.melds.forEach(m => melds.add(Meld.from(m.hai, m.type)));
-        return melds;
+        const melds: Meld[] = [];
+        this.testCase.melds.forEach(m => melds.push(Meld.from(m.hai, m.type)));
+        return Melds.fromMeld(melds);
     }
 
     private makeHand(): PlayerHand{
-        return new PlayerHand(this.hais, [...this.melds]);
+        return new PlayerHand(this.hais, this.melds);
     }
 
     private divideBlocks(): BlockHaisList[]{

@@ -1,14 +1,15 @@
 import { Hai } from "./Hai.js";
+import { Hais } from "./Hais.js";
 import { PAI_TYPE_NUM } from "./MahjongConsts.js";
 
 export class ShantenCalculator {
-    private readonly hais: Hai[];
+    private readonly hais: Hais;
     private readonly counts: number[];
 
-    constructor(hais: Hai[]){
-        this.hais = hais.map(h => h.clone()).sort((a, b) => a.getId() - b.getId());
+    constructor(hais: Hais) {
+        this.hais = hais.sorted();
         this.counts = new Array(PAI_TYPE_NUM).fill(0);
-        this.hais.forEach(h => this.counts[h.getId() - 1]++);
+        this.hais.toArray().forEach(h => this.counts[h.getId() - 1]++);
     }
 
     calculate(): number {
@@ -56,9 +57,9 @@ export class ShantenCalculator {
         ) => {
             let firstIndex = startIndex;
 
-            while(firstIndex < PAI_TYPE_NUM && arr[firstIndex] === 0) firstIndex++;
+            while (firstIndex < PAI_TYPE_NUM && arr[firstIndex] === 0) firstIndex++;
 
-            if(firstIndex === PAI_TYPE_NUM) {
+            if (firstIndex === PAI_TYPE_NUM) {
                 const shanten = this.calculateShanten(
                     requiredMentsuCount,
                     mentsuCount,
@@ -81,13 +82,13 @@ export class ShantenCalculator {
             const canRyanmen = isNumberHai && num <= 8;
 
             //雀頭
-            if(count >= 2){
+            if (count >= 2) {
                 arr[firstIndex] -= 2;
                 dfs(arr, mentsuCount, taatsuCount, toitsuCount + 1, firstIndex);
                 arr[firstIndex] += 2;
             }
             //刻子
-            if(count >= 3){
+            if (count >= 3) {
                 arr[firstIndex] -= 3;
                 dfs(arr, mentsuCount + 1, taatsuCount, toitsuCount, firstIndex);
                 arr[firstIndex] += 3;
@@ -96,7 +97,7 @@ export class ShantenCalculator {
             const hasShuntsuTiles =
                 arr[firstIndex + 1] > 0 &&
                 arr[firstIndex + 2] > 0;
-            if(canShuntsu && hasShuntsuTiles){
+            if (canShuntsu && hasShuntsuTiles) {
                 arr[firstIndex]--;
                 arr[firstIndex + 1]--;
                 arr[firstIndex + 2]--;
@@ -107,7 +108,7 @@ export class ShantenCalculator {
             }
             //両面、辺張ターツ
             const hasRyanmenTiles = arr[firstIndex + 1] > 0;
-            if(canRyanmen && hasRyanmenTiles){
+            if (canRyanmen && hasRyanmenTiles) {
                 arr[firstIndex]--;
                 arr[firstIndex + 1]--;
                 dfs(arr, mentsuCount, taatsuCount + 1, toitsuCount, firstIndex);
@@ -116,7 +117,7 @@ export class ShantenCalculator {
             }
             //嵌張ターツ
             const hasKanchanTiles = arr[firstIndex + 2] > 0;
-            if(canShuntsu && hasKanchanTiles){
+            if (canShuntsu && hasKanchanTiles) {
                 arr[firstIndex]--;
                 arr[firstIndex + 2]--;
                 dfs(arr, mentsuCount, taatsuCount + 1, toitsuCount, firstIndex);
@@ -134,15 +135,15 @@ export class ShantenCalculator {
 
         return minShanten;
     }
-    
+
     public calculateChitoitsu(): number {
-        const haiNumsSet = [...new Set(this.hais.map(h => h.getId()))];
-        const toitsuCount = haiNumsSet.filter(n => this.counts[n - 1] >= 2).length;
+        const haiNumsSet = this.hais.getUniqueHais();
+        const toitsuCount = haiNumsSet.filter(n => this.counts[n.getId() - 1] >= 2).length;
         return 6 - toitsuCount + Math.max(0, 7 - haiNumsSet.length);
     }
 
     public calculateKokushi(): number {
-        const yaochuHais = this.hais.filter(h => h.isYaochuHai());
+        const yaochuHais = this.hais.toArray().filter(h => h.isYaochuHai());
         const hasToitsu = yaochuHais.some(h => this.counts[h.getId() - 1] >= 2);
         const yaochuCount = [...new Set(yaochuHais.map(h => h.getId()))].length;
         return 13 - yaochuCount - (hasToitsu ? 1 : 0);

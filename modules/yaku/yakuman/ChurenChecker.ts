@@ -10,7 +10,7 @@ export class ChurenChecker extends YakuCheckerBase{
         if(!this.isMenzen()) return false;
         
         const count = new Array(9).fill(0);
-        const hais = this.context.hais.map(h => h.clone());
+        const hais = this.context.hais.toArray().map(h => h.clone());
         hais.forEach(h => count[h.num - 1]++);
         
         //1と9は3枚以上
