@@ -1,5 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
+import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
 
 export class RyanpekoChecker extends YakuCheckerBase{
     protected yakuName: string = "二盃口";
@@ -11,6 +12,7 @@ export class RyanpekoChecker extends YakuCheckerBase{
 
     protected isSatisfied(): boolean {
         if(!this.isMenzen()) return false;
-        return this.countSameShuntsuGroups() === 2;
+        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        return analyzer.countSameShuntsuGroups() === 2;
     }
 }

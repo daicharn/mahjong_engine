@@ -11,6 +11,6 @@ export class ToitoiChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        return this.countKotsu() === 4;
+        return this.context.countKotsu() === 4;
     }
 }

@@ -11,7 +11,7 @@ export class ShosangenChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const {foundTargets, mentsuCount, jantoCount} = this.countTargetBlocks(this.context.block, [32,33,34]);
+        const {foundTargets, mentsuCount, jantoCount} = this.context.countTargetBlocks([32,33,34]);
 
         if(foundTargets.size !== 3) return false;
 

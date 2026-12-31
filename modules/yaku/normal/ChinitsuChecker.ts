@@ -11,7 +11,7 @@ export class ChinitsuChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const allTiles = this.getAllTiles();
+        const allTiles = this.context.allTiles;
         if(allTiles.length === 0) return false;
         const suitType = allTiles[0].type;
         

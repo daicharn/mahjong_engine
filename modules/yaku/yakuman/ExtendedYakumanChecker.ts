@@ -13,6 +13,6 @@ export abstract class ExtendedYakumanChecker extends YakuCheckerBase{
 
     public isSatisfied(): boolean {
         if(!this.baseChecker.check()) return false;
-        return this.calculateMachiCount() === this.requiredMachiCount;
+        return this.context.calculateMachiCount() === this.requiredMachiCount;
     }
 }

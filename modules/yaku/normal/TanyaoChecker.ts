@@ -11,7 +11,7 @@ export class TanyaoChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const allTiles = this.getAllTiles();
+        const allTiles = this.context.allTiles;
         return allTiles.every(h => h.isChuchanHai()) && (this.context.ctx.kuitan || this.isMenzen());
     }
 }

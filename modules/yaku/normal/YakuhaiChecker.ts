@@ -3,11 +3,11 @@ import { YakuCheckerBase } from '../YakuCheckerBase.js';
 import { IMentsu } from '../../IMentsu.js';
 import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
 
-export class YakuhaiChecker extends YakuCheckerBase{
+export class YakuhaiChecker extends YakuCheckerBase {
     protected yakuName: string;
     private targetHai: number;
 
-    constructor(context: YakuContext, targetHai: number, yakuName: string){
+    constructor(context: YakuContext, targetHai: number, yakuName: string) {
         super(context);
         this.targetHai = targetHai;
         this.yakuName = yakuName;
@@ -16,7 +16,7 @@ export class YakuhaiChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const allMentsu: IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
+        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
         return allMentsu.some(mentsu => mentsu.isKotsuOrKantsu() && mentsu.containsHai(this.targetHai));
     }
 }

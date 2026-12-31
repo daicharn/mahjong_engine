@@ -5,7 +5,7 @@ export class SuankoChecker extends YakuCheckerBase{
 
     protected isSatisfied(): boolean {
         if(!this.isMenzen()) return false;
-        return this.countAnko() === 4;
+        return this.context.countAnko() === 4;
     }
 
     public isSuanko(): boolean {

@@ -11,6 +11,6 @@ export class SanankoChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        return this.countAnko() === 3;
+        return this.context.countAnko() === 3;
     }
 }
