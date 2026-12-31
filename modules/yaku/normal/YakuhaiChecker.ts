@@ -16,7 +16,7 @@ export class YakuhaiChecker extends YakuCheckerBase {
     }
 
     protected isSatisfied(): boolean {
-        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
+        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray()).getAll();
         return allMentsu.some(mentsu => mentsu.isKotsuOrKantsu() && mentsu.containsHai(this.targetHai));
     }
 }

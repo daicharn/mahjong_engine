@@ -16,7 +16,7 @@ export class SuankoTankiChecker extends YakuCheckerBase{
         const base = new SuankoChecker(this.context)
         if(!base.isSuanko()) return false;
 
-        for(const blockhais of this.context.block){
+        for(const blockhais of this.context.block.toArray()){
             if(blockhais.getType() === BlockType.JANTO){
                 if(blockhais.getHais().some(h => h.getId() == this.context.ctx.agariHai.getId())) return true;
             }

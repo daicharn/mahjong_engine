@@ -12,7 +12,7 @@ export class IttsuuChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
         const shuntsuGroups = analyzer.getGroupsMentsu(
             (m) => m.isShuntsu(),
             (m) => m.minHai.type.toString()

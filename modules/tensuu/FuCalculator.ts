@@ -102,7 +102,7 @@ export class FuCalculator{
         const special = this.calcSpecialFu();
         if(special) return [special];
 
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
         const detail: FuDetail[] = [
             ...this.calcBaseFu(),
             ...this.calcMachuFu(),

@@ -14,10 +14,10 @@ export class BlockDivider {
     private dedupeBlockHais(blockhaislist: BlockHaisList[]): BlockHaisList[] {
         const unique = new Map<string, BlockHaisList>();
         for (const blocks of blockhaislist) {
-            blocks.sort();
-            const key = blocks.blockToString();
+            const sortedBlock = blocks.sorted();
+            const key = sortedBlock.blockToString();
             if (!unique.has(key)) {
-                unique.set(key, blocks);
+                unique.set(key, sortedBlock);
             }
         }
 
@@ -69,7 +69,7 @@ export class BlockDivider {
 
             const expectedBlocks = Math.floor(this.hais.length / 3);
 
-            if (blocks.length() === expectedBlocks + 1 && blocks.isStandardHand(expectedBlocks)) {
+            if (blocks.length === expectedBlocks + 1 && blocks.isStandardHand(expectedBlocks)) {
                 results.push(blocks.clone());
                 return;
             }
@@ -128,11 +128,11 @@ export class BlockDivider {
 
         //七対子の判定
         const blockhaischitoi = this.getBlockHaisChitoi(counts);
-        if (blockhaischitoi.length() > 0) results.push(blockhaischitoi);
+        if (blockhaischitoi.length > 0) results.push(blockhaischitoi);
 
         //国士無双の判定
         const blockhaiskokushi = this.getBlockHaisKokushi();
-        if (blockhaiskokushi.length() > 0) results.push(blockhaiskokushi);
+        if (blockhaiskokushi.length > 0) results.push(blockhaiskokushi);
 
         return this.dedupeBlockHais(results);
     }
