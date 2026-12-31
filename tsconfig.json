@@ -15,12 +15,9 @@
     "jsx": "react-jsx",
     "isolatedModules": true,
     "skipLibCheck": true,
-
-    "esModuleInterop": true
   },
 
   "include": [
-    "modules/**/*",
-    "tests/**/*"
+    "modules/**/*"
   ]
 }
