@@ -1,7 +1,7 @@
-import { DiscardDetail, Hais } from "../modules";
-import { DiscardEvaluator } from "../modules/efficiency/DiscardEvaluator";
-import { casesNormalDiscard } from "./discard/normal";
-import { DiscardCase } from "./testConsts";
+import { DiscardDetail, Hais } from "../../modules";
+import { DiscardEvaluator } from "../../modules/efficiency/DiscardEvaluator";
+import { casesNormalDiscard } from "./normal";
+import { DiscardCase } from "../_helpers/testConsts";
 
 //const haiNum = [1,1,2,2,3,3,4,5,6,10,11,12,13,28];
 //const haiNum = [4,5,5,5,6,6,6,7,7,8,8,8,8,9];

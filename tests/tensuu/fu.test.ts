@@ -1,10 +1,10 @@
-import { YakuChecker } from "../modules/yaku/YakuChecker";
-import { FuSpec, TehaiCase } from './testConsts';
-import { YakuContext } from '../modules/yaku/YakuContext';
-import { TehaiCaseRunner } from './tehaiCaseRunner';
-import { FuCalculator } from "../modules/tensuu/FuCalculator";
-import { caseFu } from './tensuu/fu';
-import { FuDetail } from "../modules/tensuu/FuDetail";
+import { YakuChecker } from "../../modules/yaku/YakuChecker";
+import { FuSpec, TehaiCase } from '../_helpers/testConsts';
+import { YakuContext } from '../../modules/yaku/YakuContext';
+import { TehaiCaseRunner } from '../_helpers/tehaiCaseRunner';
+import { FuCalculator } from "../../modules/tensuu/FuCalculator";
+import { caseFu } from './fu';
+import { FuDetail } from "../../modules/tensuu/FuDetail";
 
 type fuList = FuSpec[][];
 

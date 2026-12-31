@@ -1,4 +1,4 @@
-import { hanNameCase } from "../testConsts";
+import { hanNameCase } from "../_helpers/testConsts";
 
 export const casesHanName: hanNameCase[] = [
     {

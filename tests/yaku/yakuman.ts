@@ -1,4 +1,4 @@
-import { MeldSpec, TehaiCase } from '../testConsts';
+import { MeldSpec, TehaiCase } from '../_helpers/testConsts';
 import { MeldType, WinEvent } from "../../modules/MahjongConsts";
 
 export const casesYakuman: TehaiCase<Map<number, Map<string, number>>>[] = [

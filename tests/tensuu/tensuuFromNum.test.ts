@@ -1,6 +1,6 @@
-import { TensuuNumCase } from './testConsts';
-import { TensuuCalculator } from "../modules/tensuu/TensuuCalculator";
-import { caseNum } from './tensuu/tensuuNum';
+import { TensuuNumCase } from '../_helpers/testConsts';
+import { TensuuCalculator } from "../../modules/tensuu/TensuuCalculator";
+import { caseNum } from './tensuuNum';
 
 const testcases: TensuuNumCase[] = [];
 caseNum.forEach(casenum => testcases.push(casenum));

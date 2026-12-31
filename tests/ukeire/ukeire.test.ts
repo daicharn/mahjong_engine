@@ -1,9 +1,9 @@
-import { Hais } from "../modules";
-import { UkeireCalculator } from "../modules/efficiency/UkeireCalculator";
-import { UkeireDetail } from "../modules/efficiency/UkeireDetail";
-import { UkeireCase } from "./testConsts";
-import { casesNoSpecial } from "./ukeire/nospecial";
-import { casesAll } from "./ukeire/all";
+import { Hais } from "../../modules";
+import { UkeireCalculator } from "../../modules/efficiency/UkeireCalculator";
+import { UkeireDetail } from "../../modules/efficiency/UkeireDetail";
+import { UkeireCase } from "../_helpers/testConsts";
+import { casesNoSpecial } from "./nospecial";
+import { casesAll } from "./all";
 
 const testcases: Map<string, UkeireCase[]> = new Map();
 testcases.set("七対子国士なし", casesNoSpecial);

@@ -1,4 +1,4 @@
-import { UkeireCase } from "../testConsts";
+import { UkeireCase } from "../_helpers/testConsts";
 
 export const casesNoSpecial: UkeireCase[] = [
   {
