@@ -2,7 +2,14 @@ module.exports = {
   preset: "ts-jest",
   testEnvironment: 'node',
   transform: {
-    '^.+\\.ts$': 'ts-jest'
+    '^.+\\.ts$': [
+      'ts-jest',
+      {
+        diagnostics: {
+          ignoreCodes: [151001],
+        }
+      }
+    ]
   },
   moduleFileExtensions: ['ts', 'js'],
   moduleNameMapper: {
