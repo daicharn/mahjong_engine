@@ -1,4 +1,3 @@
-
 export const casesKokushi = [
   {
     name: "kokushi_1",

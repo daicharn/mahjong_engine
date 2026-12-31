@@ -1,6 +1,6 @@
 import { DiscardDetail } from "../../modules";
 import { UkeireDetail } from "../../modules/efficiency/UkeireDetail";
-import { DiscardCase } from "../testConsts";
+import { DiscardCase } from "../_helpers/testConsts";
 
 const discard = (
     hai: number,

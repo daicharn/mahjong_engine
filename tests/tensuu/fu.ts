@@ -1,4 +1,4 @@
-import { FuSpec, MeldSpec, TehaiCase } from '../testConsts';
+import { FuSpec, MeldSpec, TehaiCase } from '../_helpers/testConsts';
 import { BlockType, MachiType, MeldType, WinEvent } from "../../modules/MahjongConsts";
 import { TILE } from "../../modules/tileDefs"
 import { Meld } from '../../modules/Meld';

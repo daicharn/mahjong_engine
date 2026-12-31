@@ -1,5 +1,5 @@
 import { TensuuResult } from "../../modules/tensuu/TensuuResult";
-import { TensuuNumCase } from "../testConsts";
+import { TensuuNumCase } from "../_helpers/testConsts";
 
 export const caseNum: TensuuNumCase[] = [
   {
