@@ -10,6 +10,6 @@ export class IppatsuChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        return this.isMenzen() && this.context.ctx.ippatsu;
+        return this.context.isMenzen() && this.context.ctx.ippatsu;
     }
 }

@@ -11,6 +11,6 @@ export class SankantsuChecker extends YakuCheckerBase{
     }
     
     protected isSatisfied(): boolean {
-        return this.countKantsu() === 3;
+        return this.context.countKantsu() === 3;
     }
 }

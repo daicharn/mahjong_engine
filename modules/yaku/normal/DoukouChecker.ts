@@ -1,5 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
+import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
 
 export class DoukouChecker extends YakuCheckerBase{
     protected yakuName: string = "三色同刻";
@@ -11,6 +12,7 @@ export class DoukouChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        return this.checkSanshoku((m) => m.isKotsuOrKantsu());
+        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        return analyzer.checkSanshoku(m => m.isKotsuOrKantsu());
     }
 }

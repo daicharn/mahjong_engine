@@ -12,7 +12,7 @@ export class HonitsuChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const allTiles = this.getAllTiles();
+        const allTiles = this.context.allTiles;
         const suits = new Set(allTiles.map(h => h.type));
         return suits.size === 2 && suits.has(HaiType.JIHAI);   
     }

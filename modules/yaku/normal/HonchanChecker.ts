@@ -13,7 +13,7 @@ export class HonchanChecker extends YakuCheckerBase{
     }
     
     protected isSatisfied(): boolean {
-        const allMentsu: IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
+        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
         const allYaochu = allMentsu.every(mentsu => (mentsu.hasRoutouHai() || mentsu.hasJihai()));
         const hasShuntsu = allMentsu.some(mentsu => mentsu.isShuntsu());
         const hasJihai = allMentsu.some(mentsu => mentsu.hasJihai());

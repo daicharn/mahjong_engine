@@ -13,7 +13,7 @@ export class HonrotoChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const allMentsu: IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
+        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
         const allYaochu = allMentsu.every(mentsu => (mentsu.hasRoutouHai() || mentsu.hasJihai()));
         const allNotShuntsu = allMentsu.every(mentsu => !mentsu.isShuntsu());
 
