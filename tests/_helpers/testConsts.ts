@@ -1,8 +1,8 @@
-import { DiscardDetail, Hai } from "../modules";
-import { IMentsu } from "../modules/IMentsu";
-import { MachiType, MeldType, WinEvent } from "../modules/MahjongConsts";
-import { TensuuResult } from "../modules/tensuu/TensuuResult";
-import { Wind } from "../modules/tileDefs";
+import { DiscardDetail, Hai } from "../../modules";
+import { IMentsu } from "../../modules/IMentsu";
+import { MachiType, MeldType, WinEvent } from "../../modules/MahjongConsts";
+import { TensuuResult } from "../../modules/tensuu/TensuuResult";
+import { Wind } from "../../modules/tileDefs";
 
 export type FuSpec = {
     readonly name: string;

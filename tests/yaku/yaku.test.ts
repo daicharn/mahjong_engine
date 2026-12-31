@@ -1,11 +1,11 @@
-import { YakuChecker } from "../modules/yaku/YakuChecker";
-import { casesYakuman } from './yaku/yakuman';
-import { casesNormal } from './yaku/normal';
-import { TehaiCase } from './testConsts';
-import { YakuContext } from '../modules/yaku/YakuContext';
-import { TehaiCaseRunner } from './tehaiCaseRunner';
-import { YakuDetails } from "../modules/yaku/YakuDetails";
-import { BlockHaisList } from "../modules";
+import { YakuChecker } from "../../modules/yaku/YakuChecker";
+import { casesYakuman } from './yakuman';
+import { casesNormal } from './normal';
+import { TehaiCase } from '../_helpers/testConsts';
+import { YakuContext } from '../../modules/yaku/YakuContext';
+import { TehaiCaseRunner } from '../_helpers/tehaiCaseRunner';
+import { YakuDetails } from "../../modules/yaku/YakuDetails";
+import { BlockHaisList } from "../../modules";
 
 type yakuMaps = Map<number, Map<string, number>>;
 

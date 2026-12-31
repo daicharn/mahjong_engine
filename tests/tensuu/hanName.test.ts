@@ -1,7 +1,7 @@
-import { hanNameCase } from "./testConsts";
-import { casesHanName } from './tensuu/hanName';
-import { BlockHaisList, Hai, Hais, Melds, PlayerContext, PlayerHand, ScoreResolver, TILE, YakuContext } from "../modules";
-import { YakuDetails } from "../modules/yaku/YakuDetails";
+import { hanNameCase } from "../_helpers/testConsts";
+import { casesHanName } from './hanName';
+import { BlockHaisList, Hai, Hais, Melds, PlayerContext, PlayerHand, ScoreResolver, TILE, YakuContext } from "../../modules";
+import { YakuDetails } from "../../modules/yaku/YakuDetails";
 
 const testcases: hanNameCase[] = casesHanName;
 

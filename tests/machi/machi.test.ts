@@ -1,13 +1,13 @@
-import { Hai } from '../modules/Hai';
-import { Hais } from '../modules/Hais';
-import { MachiCalculator } from '../modules/MachiCalculator';
-import { PAI_TYPE_NUM } from '../modules/MahjongConsts';
-import { casesChinitsu } from './machi/chinitsu';
-import { casesChitoitsu } from './machi/chitoitsu';
-import { casesKokushi } from './machi/kokushi';
-import { BlockHaisList } from "../modules/BlockHaisList";
-import { BlockDivider } from '../modules/BlockDivider';
-import { casesMaisuu } from './machi/maisuu';
+import { Hai } from '../../modules/Hai';
+import { Hais } from '../../modules/Hais';
+import { MachiCalculator } from '../../modules/MachiCalculator';
+import { PAI_TYPE_NUM } from '../../modules/MahjongConsts';
+import { casesChinitsu } from './chinitsu';
+import { casesChitoitsu } from './chitoitsu';
+import { casesKokushi } from './kokushi';
+import { BlockHaisList } from "../../modules/BlockHaisList";
+import { BlockDivider } from '../../modules/BlockDivider';
+import { casesMaisuu } from './maisuu';
 
 type MachiCase = {
     name: string,

@@ -1,9 +1,8 @@
-import { Hai } from '../modules/Hai';
-import { casesNormal } from './shanten/normal';
-import { casesChitoi } from './shanten/chitoitsu';
-import { casesKokushi } from './shanten/kokushi';
-import { ShantenCalculator } from '../modules/ShantenCalculator';
-import { Hais } from '../modules';
+import { casesNormal } from './normal';
+import { casesChitoi } from './chitoitsu';
+import { casesKokushi } from './kokushi';
+import { ShantenCalculator } from '../../modules/ShantenCalculator';
+import { Hais } from '../../modules';
 
 type ShantenCase = {
     name: string,

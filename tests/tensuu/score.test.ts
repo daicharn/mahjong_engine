@@ -1,9 +1,9 @@
-import { YakuChecker } from "../modules/yaku/YakuChecker";
-import { casesScore } from './tensuu/score';
-import { TehaiCase, Score } from './testConsts';
-import { YakuContext } from '../modules/yaku/YakuContext';
-import { TehaiCaseRunner } from './tehaiCaseRunner';
-import { ScoreResolver } from '../modules/tensuu/ScoreResolver';
+import { YakuChecker } from "../../modules/yaku/YakuChecker";
+import { casesScore } from './score';
+import { TehaiCase, Score } from '../_helpers/testConsts';
+import { YakuContext } from '../../modules/yaku/YakuContext';
+import { TehaiCaseRunner } from '../_helpers/tehaiCaseRunner';
+import { ScoreResolver } from '../../modules/tensuu/ScoreResolver';
 
 const testcases: TehaiCase<Score[]>[] = [];
 casesScore.forEach(casesscore => testcases.push(casesscore));

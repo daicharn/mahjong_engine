@@ -1,13 +1,13 @@
-import { Hais } from "../modules";
-import { BlockDivider } from "../modules/BlockDivider";
-import { BlockHaisList } from "../modules/BlockHaisList";
-import { Hai } from "../modules/Hai";
-import { WinEvent } from "../modules/MahjongConsts";
-import { Meld } from "../modules/Meld";
-import { Melds } from "../modules/Melds";
-import { PlayerContext } from "../modules/PlayerContext";
-import { PlayerHand } from "../modules/PlayerHand";
-import { TILE } from "../modules/tileDefs";
+import { Hais } from "../../modules";
+import { BlockDivider } from "../../modules/BlockDivider";
+import { BlockHaisList } from "../../modules/BlockHaisList";
+import { Hai } from "../../modules/Hai";
+import { WinEvent } from "../../modules/MahjongConsts";
+import { Meld } from "../../modules/Meld";
+import { Melds } from "../../modules/Melds";
+import { PlayerContext } from "../../modules/PlayerContext";
+import { PlayerHand } from "../../modules/PlayerHand";
+import { TILE } from "../../modules/tileDefs";
 import { TehaiCase } from "./testConsts";
 
 export class TehaiCaseRunner<T> {
