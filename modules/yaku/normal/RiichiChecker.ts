@@ -10,7 +10,7 @@ export class RiichiChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        if(!this.isMenzen()) return false;
+        if(!this.context.isMenzen()) return false;
         return this.context.ctx.riichi;
     }
 }

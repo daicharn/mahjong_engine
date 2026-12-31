@@ -21,15 +21,10 @@ export abstract class YakuCheckerBase {
     }
 
     public getHan(): number {
-        return this.isMenzen() ? this.hanMenzen : this.hanFuro;
+        return this.context.isMenzen() ? this.hanMenzen : this.hanFuro;
     }
 
     public getName(): string {
         return this.yakuName;
-    }
-
-    //面前かどうか
-    protected isMenzen(): boolean {
-        return this.context.hand.isMenzen();
     }
 }

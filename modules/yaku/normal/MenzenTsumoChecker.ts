@@ -10,6 +10,6 @@ export class MenzenTsumoChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        return this.isMenzen() && this.context.ctx.isTsumo;
+        return this.context.isMenzen() && this.context.ctx.isTsumo;
     }
 }

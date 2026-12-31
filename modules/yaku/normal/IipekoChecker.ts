@@ -11,7 +11,7 @@ export class IipekoChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        if(!this.isMenzen()) return false;
+        if(!this.context.isMenzen()) return false;
         const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
         return analyzer.countSameShuntsuGroups() === 1;
     }

@@ -19,6 +19,10 @@ export class YakuContext {
         this.block = block;
     }
 
+    isMenzen(): boolean {
+        return this.hand.isMenzen();
+    }
+
     countAnko(): number {
         let ankoCount = 0;
         for (const blockhais of this.block) {

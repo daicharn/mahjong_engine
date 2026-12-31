@@ -7,7 +7,7 @@ export class ChurenChecker extends YakuCheckerBase{
     protected isSatisfied(): boolean {
         const chinitsuChecker = new ChinitsuChecker(this.context);
         if(!chinitsuChecker.isChinitsu()) return false;
-        if(!this.isMenzen()) return false;
+        if(!this.context.isMenzen()) return false;
         
         const count = new Array(9).fill(0);
         const hais = this.context.hais.toArray().map(h => h.clone());
