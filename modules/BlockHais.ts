@@ -12,19 +12,19 @@ export class BlockHais implements IMentsu {
         this.hais = hais;
     }
 
-    static from(haiId: number, type: BlockType): BlockHais {
+    static fromHaiId(haiId: number, type: BlockType): BlockHais {
         const hai = new Hai(haiId);
         if(type === BlockType.JANTO){
-            return new BlockHais([hai.clone(), hai.clone()], type);
+            return new BlockHais([hai, hai], type);
         }
         if(type === BlockType.KOTSU){
-            return new BlockHais([hai.clone(), hai.clone(), hai.clone()], type);
+            return new BlockHais([hai, hai, hai], type);
         }
         if(type === BlockType.SHUNTSU){
-            return new BlockHais([hai.clone(), new Hai(haiId + 1), new Hai(haiId + 2)], type);
+            return new BlockHais([hai, new Hai(haiId + 1), new Hai(haiId + 2)], type);
         }
 
-        return new BlockHais([hai.clone()], type);
+        return new BlockHais([hai], type);
     }
 
     getType(): BlockType {
@@ -41,12 +41,6 @@ export class BlockHais implements IMentsu {
 
     hasJihai(): boolean {
         return this.hais.some(h => h.isJihai());
-    }
-
-    isTaatsu(): boolean {
-        return this.type === BlockType.TAATSU_RYANMEN ||
-               this.type === BlockType.TAATSU_PENCHAN ||
-               this.type === BlockType.TAATSU_KANCHAN;
     }
 
     isJanto(): boolean {

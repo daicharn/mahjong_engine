@@ -45,7 +45,7 @@ export class TehaiCaseRunner<T> {
 
     private makeMelds(): Melds{
         const melds: Meld[] = [];
-        this.testCase.melds.forEach(m => melds.push(Meld.from(m.hai, m.type)));
+        this.testCase.melds.forEach(m => melds.push(Meld.fromHaiId(m.hai, m.type)));
         return Melds.fromMeld(melds);
     }
 
