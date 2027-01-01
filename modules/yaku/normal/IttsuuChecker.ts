@@ -1,6 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
 
 export class IttsuuChecker extends YakuCheckerBase{
     protected yakuName: string = "一気通貫";
@@ -12,7 +12,7 @@ export class IttsuuChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
         const shuntsuGroups = analyzer.getGroupsMentsu(
             (m) => m.isShuntsu(),
             (m) => m.minHai.type.toString()

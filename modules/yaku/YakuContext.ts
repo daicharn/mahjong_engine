@@ -1,12 +1,12 @@
-import { PlayerHand } from '../PlayerHand.js';
-import { PlayerContext } from '../PlayerContext.js';
-import { BlockHaisList } from '../BlockHaisList.js';
-import { Hais } from '../Hais.js';
-import { Melds } from '../Melds.js';
-import { BlockType, MeldType } from '../MahjongConsts.js';
-import { IMentsu } from '../IMentsu.js';
-import { MachiCalculator } from '../MachiCalculator.js';
-import { Hai } from '../Hai.js';
+import { PlayerHand } from '../domain/PlayerHand.js';
+import { PlayerContext } from '../domain/PlayerContext.js';
+import { BlockHaisList } from '../block/BlockHaisList.js';
+import { Hais } from '../domain/Hais.js';
+import { Melds } from '../domain/Melds.js';
+import { BlockType, MeldType } from '../domain/MahjongConsts.js';
+import { IMentsu } from '../domain/IMentsu.js';
+import { MachiCalculator } from '../machi/MachiCalculator.js';
+import { Hai } from '../domain/Hai.js';
 
 export class YakuContext {
     readonly hand: PlayerHand;
@@ -25,7 +25,7 @@ export class YakuContext {
 
     countAnko(): number {
         let ankoCount = 0;
-        for (const blockhais of this.block) {
+        for (const blockhais of this.block.toArray()) {
             if (blockhais.getType() === BlockType.KOTSU) {
                 //ロンであり刻子にアガリ牌が含まれている場合暗刻として認めない
                 if (!this.ctx.isTsumo && blockhais.getHais().some(h => h.getId() == this.ctx.agariHai.getId())) continue;
@@ -41,7 +41,7 @@ export class YakuContext {
 
     countKotsu(): number {
         let kotsuCount = 0;
-        const allMentsu: IMentsu[] = [...this.block, ...this.melds.toArray()];
+        const allMentsu: IMentsu[] = [...this.block.toArray(), ...this.melds.toArray()];
 
         allMentsu.forEach(mentsu => {
             if (mentsu.isKotsuOrKantsu()) kotsuCount++;
@@ -64,7 +64,7 @@ export class YakuContext {
         const foundTargets = new Set<number>();
         let mentsuCount = 0;
         let jantoCount = 0;
-        for (const blockhais of this.block) {
+        for (const blockhais of this.block.toArray()) {
             const id = blockhais.getHais()[0].getId();
             if (targetNums.has(id)) {
                 foundTargets.add(id);

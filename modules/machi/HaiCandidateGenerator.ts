@@ -1,6 +1,6 @@
-import { Hai } from "./Hai.js";
-import { Hais } from "./Hais.js";
-import { PAI_TYPE_NUM } from "./MahjongConsts.js";
+import { Hai } from "../domain/Hai.js";
+import { Hais } from "../domain/Hais.js";
+import { PAI_TYPE_NUM } from "../domain/MahjongConsts.js";
 import { ShantenCalculator } from "./ShantenCalculator.js";
 
 export class HaiCandidateGenerator {

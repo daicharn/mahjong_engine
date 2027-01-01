@@ -1,6 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { HaiType } from '../../MahjongConsts.js';
+import { HaiType } from '../../domain/MahjongConsts.js';
 
 export class HonitsuChecker extends YakuCheckerBase{
     protected yakuName: string = "混一色";

@@ -1,38 +1,35 @@
-import { Hai } from "./Hai.js";
-import { BlockType } from "./MahjongConsts.js";
-import { IMentsu } from "./IMentsu.js";
+import { Hai } from './Hai.js';
+import { MeldType } from './MahjongConsts.js';
+import { IMentsu } from './IMentsu.js';
 import { TILE, Wind } from "./tileDefs.js";
 
-export class BlockHais implements IMentsu {
-    private readonly type: BlockType;
-    private readonly hais: Hai[]
+export class Meld implements IMentsu {
+    private readonly hais: Hai[];
+    private readonly type: MeldType;
 
-    constructor(hais: Hai[], type: BlockType){
-        this.type = type;
+    constructor(hais: Hai[], type: MeldType){
         this.hais = hais;
+        this.type = type;
     }
 
-    static from(haiId: number, type: BlockType): BlockHais {
+    static fromHaiId(haiId: number, type: MeldType): Meld {
         const hai = new Hai(haiId);
-        if(type === BlockType.JANTO){
-            return new BlockHais([hai.clone(), hai.clone()], type);
+        if(type === MeldType.PON){
+            return new Meld([hai, hai, hai], type);
         }
-        if(type === BlockType.KOTSU){
-            return new BlockHais([hai.clone(), hai.clone(), hai.clone()], type);
+        if(type === MeldType.CHI){
+            return new Meld([hai.clone(), new Hai(haiId + 1), new Hai(haiId + 2)], type);
         }
-        if(type === BlockType.SHUNTSU){
-            return new BlockHais([hai.clone(), new Hai(haiId + 1), new Hai(haiId + 2)], type);
-        }
-
-        return new BlockHais([hai.clone()], type);
-    }
-
-    getType(): BlockType {
-        return this.type;
+        else
+            return new Meld([hai, hai, hai, hai], type);
     }
 
     getHais(): Hai[] {
         return this.hais;
+    }
+
+    getType(): MeldType {
+        return this.type;
     }
 
     hasRoutouHai(): boolean {
@@ -43,22 +40,16 @@ export class BlockHais implements IMentsu {
         return this.hais.some(h => h.isJihai());
     }
 
-    isTaatsu(): boolean {
-        return this.type === BlockType.TAATSU_RYANMEN ||
-               this.type === BlockType.TAATSU_PENCHAN ||
-               this.type === BlockType.TAATSU_KANCHAN;
-    }
-
-    isJanto(): boolean {
-        return this.type === BlockType.JANTO;
-    }
-
     isShuntsu(): boolean {
-        return this.type === BlockType.SHUNTSU;
+        return this.type === MeldType.CHI;
     }
 
     isKotsuOrKantsu(): boolean {
-        return this.type === BlockType.KOTSU;
+        return this.type === MeldType.PON || this.isKantsu();
+    }
+
+    isKantsu(): boolean {
+        return this.type === MeldType.ANKAN || this.type === MeldType.MINKAN;
     }
 
     isDragon(): boolean {
@@ -84,8 +75,8 @@ export class BlockHais implements IMentsu {
         return this.hais.some(h => haiIds.includes(h.getId()));
     }
 
-    clone(): BlockHais {
-        return new BlockHais(this.hais.map(h => h.clone()), this.type);
+    clone(): Meld {
+        return new Meld(this.hais.map(h => h.clone()), this.type);
     }
 
     get minHai(): Hai {

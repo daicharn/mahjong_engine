@@ -1,6 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
 
 export class RenpuuhaiChecker extends YakuCheckerBase{
     protected yakuName: string;
@@ -13,7 +13,7 @@ export class RenpuuhaiChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
         const pw = this.context.ctx.playerWind;
         const rw = this.context.ctx.roundWind;
         return analyzer.hasDoubleWindMentsu(m => m.isKotsuOrKantsu(), pw, rw);

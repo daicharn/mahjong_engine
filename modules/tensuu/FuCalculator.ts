@@ -1,6 +1,6 @@
-import { BlockHais } from '../BlockHais.js';
-import { BlockType, MachiType, MeldType } from '../MahjongConsts.js';
-import { MentsuAnalyzer } from '../MentsuAnalyzer.js';
+import { BlockHais } from '../block/BlockHais';
+import { BlockType, MachiType, MeldType } from '../domain/MahjongConsts.js';
+import { MentsuAnalyzer } from '../block/MentsuAnalyzer.js';
 import { YakuContext } from '../yaku/YakuContext.js';
 import { YakuDetails } from '../yaku/YakuDetails.js';
 import { FuDetail } from './FuDetail.js';
@@ -102,7 +102,7 @@ export class FuCalculator{
         const special = this.calcSpecialFu();
         if(special) return [special];
 
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
         const detail: FuDetail[] = [
             ...this.calcBaseFu(),
             ...this.calcMachuFu(),

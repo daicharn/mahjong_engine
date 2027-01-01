@@ -1,8 +1,8 @@
 import { FuSpec, MeldSpec, TehaiCase } from '../_helpers/testConsts';
-import { BlockType, MachiType, MeldType, WinEvent } from "../../modules/MahjongConsts";
-import { TILE } from "../../modules/tileDefs"
-import { Meld } from '../../modules/Meld';
-import { BlockHais } from '../../modules/BlockHais';
+import { BlockType, MachiType, MeldType } from "../../modules/domain/MahjongConsts";
+import { TILE } from "../../modules/domain/tileDefs"
+import { Meld } from '../../modules/domain/Meld';
+import { BlockHais } from '../../modules/block/BlockHais';
 
 export const caseFu: TehaiCase<FuSpec[][]>[] = [
   {
@@ -91,7 +91,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     expected: [
       [{name: "符底", fu: 20},
        {name: "ツモ", fu: 2},
-       {name: "単騎待ち", fu: 2, mentsu: BlockHais.from(13, BlockType.JANTO), machiType: MachiType.TANKI}]
+       {name: "単騎待ち", fu: 2, mentsu: BlockHais.fromHaiId(13, BlockType.JANTO), machiType: MachiType.TANKI}]
     ] as FuSpec[][]
   },
   {
@@ -104,7 +104,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     expected: [
       [{name: "符底", fu: 20},
        {name: "ツモ", fu: 2},
-       {name: "辺張待ち", fu: 2, mentsu: BlockHais.from(1, BlockType.SHUNTSU), machiType: MachiType.PENCHAN}]
+       {name: "辺張待ち", fu: 2, mentsu: BlockHais.fromHaiId(1, BlockType.SHUNTSU), machiType: MachiType.PENCHAN}]
     ] as FuSpec[][]
   },
   {
@@ -117,7 +117,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     expected: [
       [{name: "符底", fu: 20},
        {name: "ツモ", fu: 2},
-       {name: "嵌張待ち", fu: 2, mentsu: BlockHais.from(1, BlockType.SHUNTSU), machiType: MachiType.KANCHAN}]
+       {name: "嵌張待ち", fu: 2, mentsu: BlockHais.fromHaiId(1, BlockType.SHUNTSU), machiType: MachiType.KANCHAN}]
     ] as FuSpec[][]
   },
   {
@@ -129,7 +129,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [1,2,3,4,5,6,7,8,9,10,10,10,13,13],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "么九牌暗刻", fu: 8, mentsu: BlockHais.from(10, BlockType.KOTSU)}]
+       {name: "么九牌暗刻", fu: 8, mentsu: BlockHais.fromHaiId(10, BlockType.KOTSU)}]
     ] as FuSpec[][]
   },
   {
@@ -141,7 +141,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [1,2,3,4,5,6,7,8,9,10,11,12,32,32],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.from(32, BlockType.JANTO)}]
+       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.fromHaiId(32, BlockType.JANTO)}]
     ] as FuSpec[][]
   },
   {
@@ -153,7 +153,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [1,2,3,4,5,6,7,8,9,10,11,12,33,33],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.from(33, BlockType.JANTO)}]
+       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.fromHaiId(33, BlockType.JANTO)}]
     ] as FuSpec[][]
   },
   {
@@ -165,7 +165,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [1,2,3,4,5,6,7,8,9,10,11,12,34,34],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.from(34, BlockType.JANTO)}]
+       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.fromHaiId(34, BlockType.JANTO)}]
     ] as FuSpec[][]
   },
   {
@@ -179,7 +179,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     roundWind: TILE.WIND.SOUTH,
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.from(28, BlockType.JANTO)}]
+       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.fromHaiId(28, BlockType.JANTO)}]
     ] as FuSpec[][]
   },
   {
@@ -193,7 +193,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     roundWind: TILE.WIND.SOUTH,
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.from(29, BlockType.JANTO)}]
+       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.fromHaiId(29, BlockType.JANTO)}]
     ] as FuSpec[][]
   },
   {
@@ -207,7 +207,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     roundWind: TILE.WIND.EAST,
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.from(28, BlockType.JANTO)}]
+       {name: "役牌雀頭", fu: 2, mentsu: BlockHais.fromHaiId(28, BlockType.JANTO)}]
     ] as FuSpec[][]
   },
   {
@@ -221,7 +221,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "中張牌明刻", fu: 2, mentsu: Meld.from(2, MeldType.PON)}]
+       {name: "中張牌明刻", fu: 2, mentsu: Meld.fromHaiId(2, MeldType.PON)}]
     ] as FuSpec[][]
   },
   {
@@ -235,7 +235,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "么九牌明刻", fu: 4, mentsu: Meld.from(1, MeldType.PON)}]
+       {name: "么九牌明刻", fu: 4, mentsu: Meld.fromHaiId(1, MeldType.PON)}]
     ] as FuSpec[][]
   },
   {
@@ -247,7 +247,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [2,2,2,3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "中張牌暗刻", fu: 4, mentsu: BlockHais.from(2, BlockType.KOTSU)}]
+       {name: "中張牌暗刻", fu: 4, mentsu: BlockHais.fromHaiId(2, BlockType.KOTSU)}]
     ] as FuSpec[][]
   },
   {
@@ -259,7 +259,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [1,1,1,3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "么九牌暗刻", fu: 8, mentsu: BlockHais.from(1, BlockType.KOTSU)}]
+       {name: "么九牌暗刻", fu: 8, mentsu: BlockHais.fromHaiId(1, BlockType.KOTSU)}]
     ] as FuSpec[][]
   },
   {
@@ -273,7 +273,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "中張牌明槓", fu: 8, mentsu: Meld.from(2, MeldType.MINKAN)}]
+       {name: "中張牌明槓", fu: 8, mentsu: Meld.fromHaiId(2, MeldType.MINKAN)}]
     ] as FuSpec[][]
   },
   {
@@ -287,7 +287,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "么九牌明槓", fu: 16, mentsu: Meld.from(1, MeldType.MINKAN)}]
+       {name: "么九牌明槓", fu: 16, mentsu: Meld.fromHaiId(1, MeldType.MINKAN)}]
     ] as FuSpec[][]
   },
   {
@@ -301,7 +301,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "中張牌暗槓", fu: 16, mentsu: Meld.from(2, MeldType.ANKAN)}]
+       {name: "中張牌暗槓", fu: 16, mentsu: Meld.fromHaiId(2, MeldType.ANKAN)}]
     ] as FuSpec[][]
   },
   {
@@ -315,7 +315,7 @@ export const caseFu: TehaiCase<FuSpec[][]>[] = [
     hais: [3,4,5,6,6,7,7,8,8,10,10],
     expected: [
       [{name: "符底", fu: 20}, {name: "ツモ", fu: 2}, 
-       {name: "么九牌暗槓", fu: 32, mentsu: Meld.from(1, MeldType.ANKAN)}]
+       {name: "么九牌暗槓", fu: 32, mentsu: Meld.fromHaiId(1, MeldType.ANKAN)}]
     ] as FuSpec[][]
   },
 ];

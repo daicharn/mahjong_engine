@@ -1,8 +1,8 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { BlockHais } from '../../BlockHais.js';
-import { MachiType } from '../../MahjongConsts.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
+import { BlockHais } from '../../block/BlockHais.js';
+import { MachiType } from '../../domain/MahjongConsts.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
 
 export class PinfuChecker extends YakuCheckerBase{
     protected yakuName: string = "平和";
@@ -13,7 +13,7 @@ export class PinfuChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray());
+        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
         const pw = this.context.ctx.playerWind;
         const rw = this.context.ctx.roundWind;
         if(!this.context.isMenzen()) return false;

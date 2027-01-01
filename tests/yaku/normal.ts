@@ -1,6 +1,6 @@
 import { MeldSpec, TehaiCase } from '../_helpers/testConsts';
-import { MeldType, WinEvent } from "../../modules/MahjongConsts";
-import { TILE } from "../../modules/tileDefs"
+import { MeldType, WinEvent } from "../../modules/domain/MahjongConsts";
+import { TILE } from "../../modules/domain/tileDefs"
 
 export const casesNormal: TehaiCase<Map<number, Map<string, number>>>[] = [
   {

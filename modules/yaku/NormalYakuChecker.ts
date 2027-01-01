@@ -1,4 +1,4 @@
-import { WinEvent } from '../MahjongConsts.js';
+import { WinEvent } from '../domain/MahjongConsts.js';
 import { YakuContext } from './YakuContext.js';
 import { YakuDetails } from './YakuDetails.js';
 import { NormalYakuCheckers } from './index.js';

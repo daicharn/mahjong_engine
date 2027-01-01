@@ -1,5 +1,5 @@
-import { IMentsu } from "../IMentsu.js";
-import { MachiType } from "../MahjongConsts.js";
+import { IMentsu } from "../domain/IMentsu.js";
+import { MachiType } from "../domain/MahjongConsts.js";
 
 export class FuDetail{
     readonly name: string;

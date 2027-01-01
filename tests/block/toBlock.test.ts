@@ -1,6 +1,6 @@
-import { Hais } from "../../modules/Hais";
-import { BlockHaisList } from "../../modules/BlockHaisList";
-import { BlockDivider } from '../../modules/BlockDivider';
+import { Hais } from "../../modules/domain/Hais";
+import { BlockHaisList } from "../../modules/block/BlockHaisList";
+import { BlockDivider } from '../../modules/block/BlockDivider';
 
 function getBlockStrings(hais_num: number[]): string[]{
     const blocks: BlockHaisList[] = new BlockDivider(Hais.fromIds(hais_num)).divide();

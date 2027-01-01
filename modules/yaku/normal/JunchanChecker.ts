@@ -1,7 +1,7 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { IMentsu } from '../../IMentsu.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
+import { IMentsu } from '../../domain/IMentsu.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
 
 export class JunchanChecker extends YakuCheckerBase{
     protected yakuName: string = "純全帯么九";
@@ -13,7 +13,7 @@ export class JunchanChecker extends YakuCheckerBase{
     }
 
     protected isSatisfied(): boolean {
-        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.getBlockHais(), this.context.melds.toArray()).getAll();
+        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray()).getAll();
         return allMentsu.every(mentsu => mentsu.hasRoutouHai());
     }
 }
