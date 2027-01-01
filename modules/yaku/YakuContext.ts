@@ -1,12 +1,12 @@
-import { PlayerHand } from '../PlayerHand.js';
-import { PlayerContext } from '../PlayerContext.js';
+import { PlayerHand } from '../domain/PlayerHand.js';
+import { PlayerContext } from '../domain/PlayerContext.js';
 import { BlockHaisList } from '../block/BlockHaisList.js';
-import { Hais } from '../Hais.js';
-import { Melds } from '../Melds.js';
-import { BlockType, MeldType } from '../MahjongConsts.js';
-import { IMentsu } from '../IMentsu.js';
-import { MachiCalculator } from '../MachiCalculator.js';
-import { Hai } from '../Hai.js';
+import { Hais } from '../domain/Hais.js';
+import { Melds } from '../domain/Melds.js';
+import { BlockType, MeldType } from '../domain/MahjongConsts.js';
+import { IMentsu } from '../domain/IMentsu.js';
+import { MachiCalculator } from '../machi/MachiCalculator.js';
+import { Hai } from '../domain/Hai.js';
 
 export class YakuContext {
     readonly hand: PlayerHand;

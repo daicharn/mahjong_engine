@@ -1,7 +1,7 @@
-import { Hai } from './Hai.js';
-import { BlockDivider } from './block/BlockDivider.js';
+import { Hai } from '../domain/Hai.js';
+import { BlockDivider } from '../block/BlockDivider.js';
 import { HaiCandidateGenerator } from './HaiCandidateGenerator.js';
-import { Hais } from './Hais.js';
+import { Hais } from '../domain/Hais.js';
 
 export class MachiCalculator{
     private readonly hais: Hais;

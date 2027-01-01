@@ -1,8 +1,8 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
 import { BlockHais } from '../../block/BlockHais.js';
-import { MachiType } from '../../MahjongConsts.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
+import { MachiType } from '../../domain/MahjongConsts.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
 
 export class PinfuChecker extends YakuCheckerBase{
     protected yakuName: string = "平和";

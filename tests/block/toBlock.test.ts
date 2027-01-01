@@ -1,4 +1,4 @@
-import { Hais } from "../../modules/Hais";
+import { Hais } from "../../modules/domain/Hais";
 import { BlockHaisList } from "../../modules/block/BlockHaisList";
 import { BlockDivider } from '../../modules/block/BlockDivider';
 

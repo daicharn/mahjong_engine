@@ -1,6 +1,6 @@
-import { Hai } from "../Hai.js";
-import { Hais } from "../Hais.js";
-import { ShantenCalculator } from "../ShantenCalculator.js";
+import { Hai } from "../domain/Hai.js";
+import { Hais } from "../domain/Hais.js";
+import { ShantenCalculator } from "../machi/ShantenCalculator.js";
 import { DiscardDetail } from "./DiscardDetail.js";
 import { UkeireCalculator } from "./UkeireCalculator.js";
 

@@ -1,5 +1,5 @@
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { BlockType } from '../../MahjongConsts.js';
+import { BlockType } from '../../domain/MahjongConsts.js';
 import { SuankoChecker } from './SuankoChecker.js';
 import { YakuContext } from '../YakuContext.js';
 

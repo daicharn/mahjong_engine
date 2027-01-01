@@ -1,7 +1,7 @@
 import { casesNormal } from './normal';
 import { casesChitoi } from './chitoitsu';
 import { casesKokushi } from './kokushi';
-import { ShantenCalculator } from '../../modules/ShantenCalculator';
+import { ShantenCalculator } from '../../modules/machi/ShantenCalculator';
 import { Hais } from '../../modules';
 
 type ShantenCase = {

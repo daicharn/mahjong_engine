@@ -1,6 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { BlockType } from '../../MahjongConsts.js';
+import { BlockType } from '../../domain/MahjongConsts.js';
 
 export class ChitoitsuChecker extends YakuCheckerBase{
     protected yakuName: string = "七対子";

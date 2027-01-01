@@ -1,8 +1,8 @@
-import { Hai } from "../Hai.js";
-import { HaiCandidateGenerator } from "../HaiCandidateGenerator.js";
-import { Hais } from "../Hais.js";
-import { PAI_TYPE_NUM } from "../MahjongConsts.js";
-import { ShantenCalculator } from "../ShantenCalculator.js";
+import { Hai } from "../domain/Hai.js";
+import { HaiCandidateGenerator } from "../machi/HaiCandidateGenerator.js";
+import { Hais } from "../domain/Hais.js";
+import { PAI_TYPE_NUM } from "../domain/MahjongConsts.js";
+import { ShantenCalculator } from "../machi/ShantenCalculator.js";
 import { UkeireDetail } from "./UkeireDetail.js";
 
 export class UkeireCalculator {

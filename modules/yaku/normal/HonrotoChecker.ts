@@ -1,7 +1,7 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { IMentsu } from '../../IMentsu.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
+import { IMentsu } from '../../domain/IMentsu.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
 
 export class HonrotoChecker extends YakuCheckerBase{
     protected yakuName: string = "混老頭";

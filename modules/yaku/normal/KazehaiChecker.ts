@@ -1,7 +1,7 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
-import { Wind } from '../../tileDefs.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
+import { Wind } from '../../domain/tileDefs.js';
 
 export class KazehaiChecker extends YakuCheckerBase{
     protected yakuName: string;

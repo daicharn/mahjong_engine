@@ -1,6 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
+import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
 
 export class IttsuuChecker extends YakuCheckerBase{
     protected yakuName: string = "一気通貫";

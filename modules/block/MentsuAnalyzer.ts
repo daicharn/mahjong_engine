@@ -1,6 +1,6 @@
-import { IMentsu } from './IMentsu.js';
-import { HaiType } from './MahjongConsts.js';
-import { Wind } from './tileDefs.js';
+import { IMentsu } from '../domain/IMentsu.js';
+import { HaiType } from '../domain/MahjongConsts.js';
+import { Wind } from '../domain/tileDefs.js';
 
 export class MentsuAnalyzer {
     private readonly allMentsu: readonly IMentsu[];

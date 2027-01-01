@@ -1,7 +1,7 @@
 import { FuSpec, MeldSpec, TehaiCase } from '../_helpers/testConsts';
-import { BlockType, MachiType, MeldType } from "../../modules/MahjongConsts";
-import { TILE } from "../../modules/tileDefs"
-import { Meld } from '../../modules/Meld';
+import { BlockType, MachiType, MeldType } from "../../modules/domain/MahjongConsts";
+import { TILE } from "../../modules/domain/tileDefs"
+import { Meld } from '../../modules/domain/Meld';
 import { BlockHais } from '../../modules/block/BlockHais';
 
 export const caseFu: TehaiCase<FuSpec[][]>[] = [

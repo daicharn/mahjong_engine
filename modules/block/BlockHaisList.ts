@@ -1,5 +1,5 @@
 import { BlockHais } from './BlockHais.js';
-import { BlockType, MachiType } from '../MahjongConsts.js';
+import { BlockType, MachiType } from '../domain/MahjongConsts.js';
 
 export class BlockHaisList {
     private readonly blocks: BlockHais[] = [];

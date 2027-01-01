@@ -1,5 +1,5 @@
 import { Score, MeldSpec, TehaiCase } from '../_helpers/testConsts';
-import { MeldType, WinEvent } from "../../modules/MahjongConsts";
+import { MeldType, WinEvent } from "../../modules/domain/MahjongConsts";
 
 export const casesScore: TehaiCase<Score[]>[] = [
   {

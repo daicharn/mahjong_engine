@@ -1,7 +1,7 @@
-import { Hai } from '../../modules/Hai';
-import { Hais } from '../../modules/Hais';
-import { MachiCalculator } from '../../modules/MachiCalculator';
-import { PAI_TYPE_NUM } from '../../modules/MahjongConsts';
+import { Hai } from '../../modules/domain/Hai';
+import { Hais } from '../../modules/domain/Hais';
+import { MachiCalculator } from '../../modules/machi/MachiCalculator';
+import { PAI_TYPE_NUM } from '../../modules/domain/MahjongConsts';
 import { casesChinitsu } from './chinitsu';
 import { casesChitoitsu } from './chitoitsu';
 import { casesKokushi } from './kokushi';

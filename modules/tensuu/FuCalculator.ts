@@ -1,6 +1,6 @@
 import { BlockHais } from '../block/BlockHais';
-import { BlockType, MachiType, MeldType } from '../MahjongConsts.js';
-import { MentsuAnalyzer } from '../MentsuAnalyzer.js';
+import { BlockType, MachiType, MeldType } from '../domain/MahjongConsts.js';
+import { MentsuAnalyzer } from '../block/MentsuAnalyzer.js';
 import { YakuContext } from '../yaku/YakuContext.js';
 import { YakuDetails } from '../yaku/YakuDetails.js';
 import { FuDetail } from './FuDetail.js';

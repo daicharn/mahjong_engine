@@ -1,7 +1,7 @@
-import { Hais } from "../../modules/Hais";
+import { Hais } from "../../modules/domain/Hais";
 import { BlockHaisList } from "../../modules/block/BlockHaisList";
 import { BlockDivider } from '../../modules/block/BlockDivider';
-import { BlockType, MachiType } from "../../modules/MahjongConsts";
+import { BlockType, MachiType } from "../../modules/domain/MahjongConsts";
 import { BlockHais } from "../../modules/block/BlockHais";
 
 function getBlockHaisList(haisNum: number[]): BlockHaisList[]{

@@ -1,7 +1,7 @@
-import { Hai } from "../Hai.js";
-import { BlockType } from "../MahjongConsts.js";
-import { IMentsu } from "../IMentsu.js";
-import { TILE, Wind } from "../tileDefs.js";
+import { Hai } from "../domain/Hai.js";
+import { BlockType } from "../domain/MahjongConsts.js";
+import { IMentsu } from "../domain/IMentsu.js";
+import { TILE, Wind } from "../domain/tileDefs.js";
 
 export class BlockHais implements IMentsu {
     private readonly type: BlockType;
