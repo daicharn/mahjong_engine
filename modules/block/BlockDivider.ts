@@ -1,8 +1,8 @@
-import { Hai } from './Hai.js';
-import { Hais } from './Hais.js';
+import { Hai } from '../Hai.js';
+import { Hais } from '../Hais.js';
 import { BlockHais } from './BlockHais.js';
 import { BlockHaisList } from './BlockHaisList.js';
-import { BlockType, PAI_TYPE_NUM } from './MahjongConsts.js';
+import { BlockType, PAI_TYPE_NUM } from '../MahjongConsts.js';
 
 export class BlockDivider {
     private readonly hais: Hais;

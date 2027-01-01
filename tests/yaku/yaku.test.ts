@@ -5,7 +5,7 @@ import { TehaiCase } from '../_helpers/testConsts';
 import { YakuContext } from '../../modules/yaku/YakuContext';
 import { TehaiCaseRunner } from '../_helpers/tehaiCaseRunner';
 import { YakuDetails } from "../../modules/yaku/YakuDetails";
-import { BlockHaisList } from "../../modules";
+import { BlockHaisList } from "../../modules/block/BlockHaisList";
 
 type yakuMaps = Map<number, Map<string, number>>;
 

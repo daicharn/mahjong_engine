@@ -1,6 +1,6 @@
 import { YakuContext } from '../YakuContext.js';
 import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { BlockHais } from '../../BlockHais.js';
+import { BlockHais } from '../../block/BlockHais.js';
 import { MachiType } from '../../MahjongConsts.js';
 import { MentsuAnalyzer } from '../../MentsuAnalyzer.js';
 

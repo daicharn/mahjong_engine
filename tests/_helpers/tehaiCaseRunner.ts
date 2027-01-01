@@ -1,6 +1,6 @@
 import { Hais } from "../../modules";
-import { BlockDivider } from "../../modules/BlockDivider";
-import { BlockHaisList } from "../../modules/BlockHaisList";
+import { BlockDivider } from "../../modules/block/BlockDivider";
+import { BlockHaisList } from "../../modules/block/BlockHaisList";
 import { Hai } from "../../modules/Hai";
 import { WinEvent } from "../../modules/MahjongConsts";
 import { Meld } from "../../modules/Meld";

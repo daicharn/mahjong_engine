@@ -1,8 +1,8 @@
 import { Hais } from "../../modules/Hais";
-import { BlockHaisList } from "../../modules/BlockHaisList";
-import { BlockDivider } from '../../modules/BlockDivider';
+import { BlockHaisList } from "../../modules/block/BlockHaisList";
+import { BlockDivider } from '../../modules/block/BlockDivider';
 import { BlockType, MachiType } from "../../modules/MahjongConsts";
-import { BlockHais } from "../../modules";
+import { BlockHais } from "../../modules/block/BlockHais";
 
 function getBlockHaisList(haisNum: number[]): BlockHaisList[]{
     return new BlockDivider(Hais.fromIds(haisNum)).divide();

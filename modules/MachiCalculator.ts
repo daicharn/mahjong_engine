@@ -1,5 +1,5 @@
 import { Hai } from './Hai.js';
-import { BlockDivider } from './BlockDivider.js';
+import { BlockDivider } from './block/BlockDivider.js';
 import { HaiCandidateGenerator } from './HaiCandidateGenerator.js';
 import { Hais } from './Hais.js';
 

@@ -1,4 +1,4 @@
-import { BlockHais } from '../BlockHais.js';
+import { BlockHais } from '../block/BlockHais';
 import { BlockType, MachiType, MeldType } from '../MahjongConsts.js';
 import { MentsuAnalyzer } from '../MentsuAnalyzer.js';
 import { YakuContext } from '../yaku/YakuContext.js';

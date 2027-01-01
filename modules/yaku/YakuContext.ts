@@ -1,6 +1,6 @@
 import { PlayerHand } from '../PlayerHand.js';
 import { PlayerContext } from '../PlayerContext.js';
-import { BlockHaisList } from '../BlockHaisList.js';
+import { BlockHaisList } from '../block/BlockHaisList.js';
 import { Hais } from '../Hais.js';
 import { Melds } from '../Melds.js';
 import { BlockType, MeldType } from '../MahjongConsts.js';
