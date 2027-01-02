@@ -1,16 +1,14 @@
+import { IYakuChecker } from '../IYakuChecker.js';
 import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from "../YakuCheckerBase.js";
 
-export class RiichiChecker extends YakuCheckerBase{
-    protected yakuName: string = "立直";
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 1;
-    }
+export class RiichiChecker implements IYakuChecker {
+    readonly name: string = "立直";
+    readonly hanMenzen: number = 1;
+    readonly hanFuro: number = 0;
 
-    protected isSatisfied(): boolean {
-        if(!this.context.isMenzen()) return false;
-        return this.context.ctx.riichi;
+    check(context: YakuContext): boolean {
+        if (!context.isMenzen()) return false;
+        return context.ctx.riichi;
     }
 }

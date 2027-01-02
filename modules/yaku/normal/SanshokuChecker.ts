@@ -1,18 +1,14 @@
-import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
 import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
+import { IYakuChecker } from '../IYakuChecker.js';
+import { YakuContext } from '../YakuContext.js';
 
-export class SanshokuChecker extends YakuCheckerBase{
-    protected yakuName: string = "三色同順";
+export class SanshokuChecker implements IYakuChecker {
+    readonly name: string = "三色同順";
+    readonly hanMenzen: number = 2;
+    readonly hanFuro: number = 1;
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 2;
-        this.hanFuro = 1;
-    }
-
-    protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
+    check(context: YakuContext): boolean {
+        const analyzer = new MentsuAnalyzer(context.block.toArray(), context.melds.toArray());
         return analyzer.checkSanshoku(m => m.isShuntsu());
     }
 }

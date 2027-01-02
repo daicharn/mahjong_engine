@@ -1,16 +1,17 @@
-import { ExtendedYakumanChecker } from './ExtendedYakumanChecker.js';
 import { YakuContext } from '../YakuContext.js';
 import { KokushiChecker } from './KokushiChecker.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
+import { IYakuChecker } from '../IYakuChecker.js';
 
-export class Kokushi13Checker extends ExtendedYakumanChecker{
-    protected yakuName: string = "国士無双13面待ち";
-    protected baseChecker: YakuCheckerBase;
-    protected requiredMachiCount: number;
+export class Kokushi13Checker implements IYakuChecker {
+    readonly name: string = "国士無双13面待ち";
+    readonly hanMenzen: number = 26;
+    readonly hanFuro: number = 26;
+    readonly isYakuman: boolean = true;
 
-    constructor(context: YakuContext){
-        super(context);
-        this.baseChecker = new KokushiChecker(context);
-        this.requiredMachiCount = 13;
+    check(context: YakuContext): boolean {
+        const requiredMachiCount = 13;
+        const isKokushi = new KokushiChecker().check(context);
+        if (!isKokushi) return false;
+        return context.calculateMachiCount() === requiredMachiCount;
     }
 }

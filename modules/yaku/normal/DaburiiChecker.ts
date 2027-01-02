@@ -1,16 +1,14 @@
+import { IYakuChecker } from '../IYakuChecker.js';
 import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from "../YakuCheckerBase.js";
 
-export class DaburiiChecker extends YakuCheckerBase{
-    protected yakuName: string = "ダブル立直";
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 2;
-    }
+export class DaburiiChecker implements IYakuChecker {
+    readonly name: string = "ダブル立直";
+    readonly hanMenzen: number = 2;
+    readonly hanFuro: number = 0;
 
-    protected isSatisfied(): boolean {
-        if(!this.context.isMenzen()) return false;
-        return this.context.ctx.daburii;
+    check(context: YakuContext): boolean {
+        if(!context.isMenzen()) return false;
+        return context.ctx.daburii;
     }
 }

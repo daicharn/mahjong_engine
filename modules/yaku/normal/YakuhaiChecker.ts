@@ -1,22 +1,22 @@
-import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { IMentsu } from '../../domain/IMentsu.js';
 import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
+import { IYakuChecker } from '../IYakuChecker.js';
+import { YakuContext } from '../YakuContext.js';
+import { IMentsu } from '../../domain/IMentsu.js';
+import { Hai } from '../../domain/Hai.js';
 
-export class YakuhaiChecker extends YakuCheckerBase {
-    protected yakuName: string;
-    private targetHai: number;
+export class YakuhaiChecker implements IYakuChecker {
+    readonly name: string;
+    readonly hanMenzen: number = 1;
+    readonly hanFuro: number = 1;
+    private targetHai: Hai;
 
-    constructor(context: YakuContext, targetHai: number, yakuName: string) {
-        super(context);
+    constructor(targetHai: Hai, yakuName: string) {
         this.targetHai = targetHai;
-        this.yakuName = yakuName;
-        this.hanMenzen = 1;
-        this.hanFuro = 1;
+        this.name = yakuName;
     }
 
-    protected isSatisfied(): boolean {
-        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray()).getAll();
-        return allMentsu.some(mentsu => mentsu.isKotsuOrKantsu() && mentsu.containsHai(this.targetHai));
+    check(context: YakuContext): boolean {
+        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(context.block.toArray(), context.melds.toArray()).getAll();
+        return allMentsu.some(mentsu => mentsu.isKotsuOrKantsu() && mentsu.containsHai(this.targetHai.getId()));
     }
 }

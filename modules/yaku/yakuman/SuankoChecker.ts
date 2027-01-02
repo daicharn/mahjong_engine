@@ -1,14 +1,14 @@
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
+import { IYakuChecker } from '../IYakuChecker.js';
+import { YakuContext } from '../YakuContext.js';
 
-export class SuankoChecker extends YakuCheckerBase{
-    protected yakuName: string = "四暗刻";
+export class SuankoChecker implements IYakuChecker {
+    readonly name: string = "四暗刻";
+    readonly hanMenzen: number = 13;
+    readonly hanFuro: number = 13;
+    readonly isYakuman: boolean = true;
 
-    protected isSatisfied(): boolean {
-        if(!this.context.isMenzen()) return false;
-        return this.context.countAnko() === 4;
-    }
-
-    public isSuanko(): boolean {
-        return this.isSatisfied();
+    check(context: YakuContext): boolean {
+        if (!context.isMenzen()) return false;
+        return context.countAnko() === 4;
     }
 }

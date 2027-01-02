@@ -1,21 +1,23 @@
+import { IYakuChecker } from '../IYakuChecker.js';
 import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
 import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
+import { Wind } from '../../domain/tileDefs.js';
 
-export class RenpuuhaiChecker extends YakuCheckerBase{
-    protected yakuName: string;
+export class RenpuuhaiChecker implements IYakuChecker {
+    readonly name: string;
+    readonly hanMenzen: number = 2;
+    readonly hanFuro: number = 2;
 
-    constructor(context: YakuContext){
-        super(context);
+    constructor(playerWind: Wind) {
+        this.name = `連風牌:${playerWind.name}`;
         this.hanMenzen = 2;
         this.hanFuro = 2;
-        this.yakuName = `連風牌:${this.context.ctx.playerWind.name}`;
     }
 
-    protected isSatisfied(): boolean {
-        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
-        const pw = this.context.ctx.playerWind;
-        const rw = this.context.ctx.roundWind;
+    check(context: YakuContext): boolean {
+        const analyzer = new MentsuAnalyzer(context.block.toArray(), context.melds.toArray());
+        const pw = context.ctx.playerWind;
+        const rw = context.ctx.roundWind;
         return analyzer.hasDoubleWindMentsu(m => m.isKotsuOrKantsu(), pw, rw);
     }
 }
