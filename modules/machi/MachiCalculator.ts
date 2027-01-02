@@ -12,7 +12,7 @@ export class MachiCalculator{
 
     calculate(): Hai[] {
         const machi: Hai[] = [];
-        const candidateHai: Hai[] = new HaiCandidateGenerator(this.hais, 1, true).calculate();
+        const candidateHai: Hai[] = new HaiCandidateGenerator(this.hais, 1).calcSpecial();
 
         for(const hai of candidateHai){
             const newHais = this.hais.add(hai);

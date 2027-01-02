@@ -6,12 +6,10 @@ import { ShantenCalculator } from "./ShantenCalculator.js";
 export class HaiCandidateGenerator {
     private readonly hais: Hais;
     private readonly distance: 1 | 2;
-    private readonly includeSpecial: boolean;
 
-    constructor(hais: Hais, distance: 1 | 2, includeSpecial: boolean) {
+    constructor(hais: Hais, distance: 1 | 2) {
         this.hais = hais.sorted();
         this.distance = distance;
-        this.includeSpecial = includeSpecial;
     }
 
     static generateAll() {
@@ -28,10 +26,10 @@ export class HaiCandidateGenerator {
             if (hai.isNumberHai()) {
                 const num = hai.num;
 
-                if (num > 1) candidate.add(id - 1);
-                if (this.distance === 2 && num > 2) candidate.add(id - 2);
-                if (num < 9) candidate.add(id + 1);
-                if (this.distance === 2 && num < 8) candidate.add(id + 2);
+                for(let d = 1; d <= this.distance; d++) {
+                    if (num - d >= 1) candidate.add(id - d);
+                    if (num + d <= 9) candidate.add(id + d);
+                }
             }
         }
         return [...candidate].sort((a, b) => a - b).map(n => new Hai(n));
@@ -47,9 +45,11 @@ export class HaiCandidateGenerator {
         return candidate;
     }
 
-    calculate(): Hai[] {
-        if (!this.includeSpecial) return this.calcCandidate(this.hais);
+    calcNormal(): Hai[] {
+        return this.calcCandidate(this.hais);
+    }
 
+    calcSpecial(): Hai[] {
         const shantenNormal = new ShantenCalculator(this.hais).calculateNormal();
         const shantenChitoitsu = new ShantenCalculator(this.hais).calculateChitoitsu();
         const shantenKokushi = new ShantenCalculator(this.hais).calculateKokushi();

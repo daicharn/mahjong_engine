@@ -13,7 +13,10 @@ testcases.forEach((value, key) => {
     describe(key, () => {
         test.each(value)('$name', ({haiNum, includeSpecial, expected}) => {
             const hais: Hais = Hais.fromIds(haiNum);
-            const ukeire: UkeireDetail[] = new UkeireCalculator(hais, includeSpecial).calculate();
+            const ukeireCalculator = new UkeireCalculator(hais);
+            const ukeire: UkeireDetail[] = includeSpecial
+                ? ukeireCalculator.calcSpecial()
+                : ukeireCalculator.calcNormal(); 
             const results = ukeire.map(detail => detail.hai);
             expect(results).toEqual(expected);
         });

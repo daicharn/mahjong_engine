@@ -19,7 +19,8 @@ testcases.set("通常", casesNormalDiscard);
 testcases.forEach((value, key) => {
     describe(key, () => {
         test.each(value)('$name', ({hais, expected}) => {
-            const results = new DiscardEvaluator(Hais.fromIds(hais), true).evaluate();
+            const evaluator = new DiscardEvaluator(Hais.fromIds(hais))
+            const results = evaluator.evalSpecial();
             expect(results).toEqual(expected);
         });
     });
@@ -43,7 +44,7 @@ const formatExpectedCord = (name: string, hais: number[], results: DiscardDetail
 };
 
 const hais = [1,1,1,1,2,2,3,3,4,4,5,5,6,6];
-const actualResults = new DiscardEvaluator(Hais.fromIds(hais), true).evaluate();
+const actualResults = new DiscardEvaluator(Hais.fromIds(hais)).evalSpecial();
 //console.log(formatExpectedCord("tenpai_1", hais, actualResults));
  
 /*
