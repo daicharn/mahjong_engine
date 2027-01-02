@@ -1,5 +1,8 @@
-import { YakuCheckerBase } from './YakuCheckerBase.js';
+import { IYakuChecker } from './IYakuChecker.js';
 import { YakuContext } from './YakuContext.js';
+import { Hai } from '../domain/Hai.js';
+import { TILE } from '../domain/tileDefs.js';
+
 import { TsuisoChecker } from './yakuman/TsuisoChecker.js';
 import { ChinrotoChecker } from './yakuman/ChinrotoChecker.js';
 import { RyuisoChecker } from './yakuman/RyuisoChecker.js';
@@ -39,54 +42,55 @@ import { RiichiChecker } from './normal/RiichiChecker.js';
 import { DaburiiChecker } from './normal/DaburiiChecker.js';
 import { IppatsuChecker } from './normal/IppatsuChecker.js';
 
-export type YakuCheckerFactory =
-    (context: YakuContext) => YakuCheckerBase;
+export function createYakumanCheckers(): IYakuChecker[] {
+    return [
+        new DaisangenChecker(),
+        new SuankoChecker(),
+        new TsuisoChecker(),
+        new RyuisoChecker(),
+        new ChinrotoChecker(),
+        new KokushiChecker(),
+        new ShosushiChecker(),
+        new SukantsuChecker(),
+        new ChurenChecker(),
 
-export const YakumanCheckers: YakuCheckerFactory[] = [
-    ctx => new DaisangenChecker(ctx),
-    ctx => new SuankoChecker(ctx),
-    ctx => new TsuisoChecker(ctx),
-    ctx => new RyuisoChecker(ctx),
-    ctx => new ChinrotoChecker(ctx),
-    ctx => new KokushiChecker(ctx),
-    ctx => new ShosushiChecker(ctx),
-    ctx => new SukantsuChecker(ctx),
-    ctx => new ChurenChecker(ctx),
+        new SuankoTankiChecker(),
+        new Kokushi13Checker(),
+        new Churen9Checker(),
+        new DaisushiChecker()
+    ];
+}
 
-    ctx => new SuankoTankiChecker(ctx),
-    ctx => new Kokushi13Checker(ctx),
-    ctx => new Churen9Checker(ctx),
-    ctx => new DaisushiChecker(ctx),
-];
+export function createNormalYakuCheckers(context: YakuContext): IYakuChecker[] {
+    return [
+        new RiichiChecker(),
+        new DaburiiChecker(),
+        new IppatsuChecker(),
+        new MenzenTsumoChecker(),
+        new PinfuChecker(),
+        new TanyaoChecker(),
 
-export const NormalYakuCheckers: YakuCheckerFactory[] = [
-    ctx => new RiichiChecker(ctx),
-    ctx => new DaburiiChecker(ctx),
-    ctx => new IppatsuChecker(ctx),
-    ctx => new MenzenTsumoChecker(ctx),
-    ctx => new PinfuChecker(ctx),
-    ctx => new TanyaoChecker(ctx),
+        new ChinitsuChecker(),
+        new HonitsuChecker(),
+        new JunchanChecker(),
+        new RyanpekoChecker(),
+        new ChitoitsuChecker(),
+        new HonchanChecker(),
+        new HonrotoChecker(),
+        new SanshokuChecker(),
+        new DoukouChecker(),
+        new SankantsuChecker(),
+        new ToitoiChecker(),
+        new SanankoChecker(),
+        new ShosangenChecker(),
+        new IttsuuChecker(),
+        new IipekoChecker(),
 
-    ctx => new ChinitsuChecker(ctx),
-    ctx => new HonitsuChecker(ctx),
-    ctx => new JunchanChecker(ctx),
-    ctx => new RyanpekoChecker(ctx),
-    ctx => new ChitoitsuChecker(ctx),
-    ctx => new HonchanChecker(ctx),
-    ctx => new HonrotoChecker(ctx),
-    ctx => new SanshokuChecker(ctx),
-    ctx => new DoukouChecker(ctx),
-    ctx => new SankantsuChecker(ctx),
-    ctx => new ToitoiChecker(ctx),
-    ctx => new SanankoChecker(ctx),
-    ctx => new ShosangenChecker(ctx),
-    ctx => new IttsuuChecker(ctx),
-    ctx => new IipekoChecker(ctx),
-
-    ctx => new RenpuuhaiChecker(ctx),
-    ctx => new KazehaiChecker(ctx, "自風牌", ctx.ctx.playerWind, ctx.ctx.roundWind),
-    ctx => new KazehaiChecker(ctx, "場風牌", ctx.ctx.roundWind, ctx.ctx.playerWind),
-    ctx => new YakuhaiChecker(ctx, 32, "白"),
-    ctx => new YakuhaiChecker(ctx, 33, "發"),
-    ctx => new YakuhaiChecker(ctx, 34, "中"),
-];
+        new RenpuuhaiChecker(context.ctx.playerWind),
+        new KazehaiChecker("自風牌", context.ctx.playerWind, context.ctx.roundWind),
+        new KazehaiChecker("場風牌", context.ctx.roundWind, context.ctx.playerWind),
+        new YakuhaiChecker(new Hai(TILE.DRAGON.WHITE.id), TILE.DRAGON.WHITE.name),
+        new YakuhaiChecker(new Hai(TILE.DRAGON.GREEN.id), TILE.DRAGON.GREEN.name),
+        new YakuhaiChecker(new Hai(TILE.DRAGON.RED.id), TILE.DRAGON.RED.name)
+    ]
+}

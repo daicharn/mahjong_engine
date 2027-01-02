@@ -1,7 +1,7 @@
 import { WinEvent } from '../domain/MahjongConsts.js';
 import { YakuContext } from './YakuContext.js';
 import { YakuDetails } from './YakuDetails.js';
-import { NormalYakuCheckers } from './index.js';
+import { createNormalYakuCheckers } from './index.js';
 
 export class NormalYakuChecker{
     protected readonly context: YakuContext;
@@ -13,9 +13,13 @@ export class NormalYakuChecker{
     //役判定
     check(): YakuDetails {
         const yakuDetails: YakuDetails = new YakuDetails();
-        for(const Checker of NormalYakuCheckers) {
-            const checker = Checker(this.context);
-            if(checker.check()) yakuDetails.add(checker.getName(), checker.getHan());
+        for(const checker of createNormalYakuCheckers(this.context)) {
+            if(checker.check(this.context)) {
+                yakuDetails.add(
+                    checker.name,
+                    this.context.isMenzen() ? checker.hanMenzen : checker.hanFuro
+                );
+            }
         }
         
         if(this.context.ctx.event === WinEvent.RINSHAN) yakuDetails.add("嶺上開花", 1);

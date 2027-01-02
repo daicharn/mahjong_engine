@@ -1,7 +1,7 @@
 import { WinEvent } from '../domain/MahjongConsts.js';
 import { YakuContext } from './YakuContext.js';
 import { YakuDetails } from './YakuDetails.js';
-import { YakumanCheckers } from './index.js';
+import { createYakumanCheckers } from './index.js';
 
 export class YakumanChecker {
     protected readonly context: YakuContext;
@@ -21,9 +21,15 @@ export class YakumanChecker {
         if (this.context.ctx.event === WinEvent.TENHO) yakuDetails.add("天和", 13, true);
         if (this.context.ctx.event === WinEvent.CHIHO) yakuDetails.add("地和", 13, true);
 
-        for (const Checker of YakumanCheckers) {
-            const checker = Checker(this.context);
-            if (checker.check()) yakuDetails.add(checker.getName(), checker.getHan(), true);
+
+        for(const checker of createYakumanCheckers()) {
+            if(checker.check(this.context)) {
+                yakuDetails.add(
+                    checker.name,
+                    this.context.isMenzen() ? checker.hanMenzen : checker.hanFuro,
+                    true
+                );
+            }
         }
 
         for (const { main, sub } of excludes) {

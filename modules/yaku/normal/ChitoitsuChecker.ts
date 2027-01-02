@@ -1,19 +1,16 @@
+import { IYakuChecker } from '../IYakuChecker.js';
 import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
 import { BlockType } from '../../domain/MahjongConsts.js';
 
-export class ChitoitsuChecker extends YakuCheckerBase{
-    protected yakuName: string = "七対子";
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 2;
-    }
+export class ChitoitsuChecker implements IYakuChecker {
+    readonly name: string = "七対子";
+    readonly hanMenzen: number = 2;
+    readonly hanFuro: number = 0;
 
-    protected isSatisfied(): boolean {
-        if(!this.context.isMenzen()) return false;
-
-        return this.context.block.toArray().length === 7 
-            && this.context.block.toArray().every(block => block.getType() ===  BlockType.CHITOI);
+    check(context: YakuContext): boolean {
+        if(!context.isMenzen()) return false;
+        return context.block.toArray().length === 7 
+            && context.block.toArray().every(block => block.getType() ===  BlockType.CHITOI);
     }
 }

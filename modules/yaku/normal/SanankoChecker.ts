@@ -1,16 +1,12 @@
+import { IYakuChecker } from '../IYakuChecker.js';
 import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
 
-export class SanankoChecker extends YakuCheckerBase{
-    protected yakuName: string = "三暗刻";
+export class SanankoChecker implements IYakuChecker {
+    readonly name: string = "三暗刻";
+    readonly hanMenzen: number = 2;
+    readonly hanFuro: number = 2;
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 2;
-        this.hanFuro = 2;
-    }
-
-    protected isSatisfied(): boolean {
-        return this.context.countAnko() === 3;
+    check(context: YakuContext): boolean {
+        return context.countAnko() === 3;
     }
 }

@@ -1,15 +1,13 @@
+import { IYakuChecker } from '../IYakuChecker.js';
 import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
 
-export class MenzenTsumoChecker extends YakuCheckerBase{
-    protected yakuName: string = "門前清自摸和";
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 1;
-    }
+export class MenzenTsumoChecker implements IYakuChecker {
+    readonly name: string = "門前清自摸和";
+    readonly hanMenzen: number = 1;
+    readonly hanFuro: number = 0;
 
-    protected isSatisfied(): boolean {
-        return this.context.isMenzen() && this.context.ctx.isTsumo;
+    check(context: YakuContext): boolean {
+        return context.isMenzen() && context.ctx.isTsumo;
     }
 }

@@ -1,10 +1,14 @@
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
+import { IYakuChecker } from '../IYakuChecker.js';
+import { YakuContext } from '../YakuContext.js';
 
-export class ChinrotoChecker extends YakuCheckerBase{
-    protected yakuName: string = "清老頭";
+export class ChinrotoChecker implements IYakuChecker {
+    readonly name: string = "清老頭";
+    readonly hanMenzen: number = 13;
+    readonly hanFuro: number = 13;
+    readonly isYakuman: boolean = true;
 
-    protected isSatisfied(): boolean {
-        const allTiles = this.context.allTiles;
+    check(context: YakuContext): boolean {
+        const allTiles = context.allTiles;
         return allTiles.every(h => h.isRoutouHai());
     }
 }

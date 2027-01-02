@@ -1,19 +1,15 @@
-import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
-import { IMentsu } from '../../domain/IMentsu.js';
 import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
+import { IYakuChecker } from '../IYakuChecker.js';
+import { YakuContext } from '../YakuContext.js';
+import { IMentsu } from '../../domain/IMentsu.js';
 
-export class JunchanChecker extends YakuCheckerBase{
-    protected yakuName: string = "純全帯么九";
+export class JunchanChecker implements IYakuChecker {
+    readonly name: string = "純全帯么九";
+    readonly hanMenzen: number = 3;
+    readonly hanFuro: number = 2;
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 3;
-        this.hanFuro = 2;
-    }
-
-    protected isSatisfied(): boolean {
-        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray()).getAll();
+    check(context: YakuContext): boolean {
+        const allMentsu: readonly IMentsu[] = new MentsuAnalyzer(context.block.toArray(), context.melds.toArray()).getAll();
         return allMentsu.every(mentsu => mentsu.hasRoutouHai());
     }
 }

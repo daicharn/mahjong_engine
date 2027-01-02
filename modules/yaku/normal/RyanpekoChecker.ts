@@ -1,18 +1,16 @@
-import { YakuContext } from '../YakuContext.js';
-import { YakuCheckerBase } from '../YakuCheckerBase.js';
 import { MentsuAnalyzer } from '../../block/MentsuAnalyzer.js';
+import { IYakuChecker } from '../IYakuChecker.js';
+import { YakuContext } from '../YakuContext.js';
 
-export class RyanpekoChecker extends YakuCheckerBase{
-    protected yakuName: string = "二盃口";
 
-    constructor(context: YakuContext){
-        super(context);
-        this.hanMenzen = 3;
-    }
+export class RyanpekoChecker implements IYakuChecker {
+    readonly name: string = "二盃口";
+    readonly hanMenzen: number = 3;
+    readonly hanFuro: number = 0;
 
-    protected isSatisfied(): boolean {
-        if(!this.context.isMenzen()) return false;
-        const analyzer = new MentsuAnalyzer(this.context.block.toArray(), this.context.melds.toArray());
+    check(context: YakuContext): boolean {
+        if (!context.isMenzen()) return false;
+        const analyzer = new MentsuAnalyzer(context.block.toArray(), context.melds.toArray());
         return analyzer.countSameShuntsuGroups() === 2;
     }
 }
